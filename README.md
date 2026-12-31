@@ -16,7 +16,8 @@ All data is synthetic.
 # local
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-pytest -q                                   # 68 tests: merge, idempotency, event time, priority, rate limit, API
+pytest -q                                   # 72 tests: merge, idempotency, event time, priority, rate limit, API
+./scripts/e2e.sh                            # 40 end-to-end checks against a real uvicorn (auth, replay, outcomes, 429, restart)
 uvicorn app.main:app --reload               # http://localhost:8000/admin  · /docs
 
 # docker

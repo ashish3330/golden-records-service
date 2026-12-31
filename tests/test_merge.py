@@ -208,3 +208,34 @@ def test_tenants_are_isolated(db):
     assert golden_snapshot(db, "b") == {}
     r = ingest_payload(db, "b", page("2026-12-13", member()))
     assert r["status"] == "ingested"  # same file, different tenant: not a duplicate
+
+
+def test_whitespace_only_differences_are_the_same_record(db):
+    ingest_payload(db, T, page("2026-12-13", member(care_manager="Dube N.")))
+    r = ingest_payload(db, T, page("2026-12-13", member(care_manager="  Dube N. ", mbr_id=" SYN-M-000001"), page_no=2))
+    assert r["records_new"] == 0 and r["members_changed"] == 0
+
+
+def test_failed_ingest_rolls_back_and_can_be_retried(db, monkeypatch):
+    import app.merge as m
+    real = m.rebuild_member
+
+    def boom(*a, **k):
+        raise RuntimeError("crash mid-ingest")
+    monkeypatch.setattr(m, "rebuild_member", boom)
+    with pytest.raises(RuntimeError):
+        ingest_payload(db, T, load("members_page_3.json"), "p3")
+    c = db.connect()
+    assert c.execute("SELECT COUNT(*) FROM member_observations").fetchone()[0] == 0
+    assert c.execute("SELECT COUNT(*) FROM ingest_files").fetchone()[0] == 0
+    monkeypatch.setattr(m, "rebuild_member", real)
+    assert ingest_payload(db, T, load("members_page_3.json"), "p3")["records_new"] == 12
+    assert len(golden_snapshot(db)) == 12
+
+
+def test_concurrent_replays_of_same_file(db):
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(8) as ex:
+        statuses = list(ex.map(lambda _: ingest_payload(db, T, load("members_page_1.json"), "p1")["status"], range(8)))
+    assert statuses.count("ingested") == 1 and statuses.count("duplicate") == 7
+    assert db.connect().execute("SELECT COUNT(*) FROM member_observations").fetchone()[0] == 50

@@ -109,3 +109,14 @@ def test_api_key_auth_and_tenant_scoping(tmp_path):
         assert c.get(f"{B}/members/SYN-M-799295", headers={"X-API-Key": "other"}).status_code == 403
         assert c.get(f"{B}/members/SYN-M-799295", headers={"Authorization": "Bearer secret"}).status_code == 200
         assert c.get("/healthz").status_code == 200
+
+
+def test_concurrent_outcome_retries_store_exactly_one(client):
+    from concurrent.futures import ThreadPoolExecutor
+    body = dict(mbr_id="SYN-M-855440", outcome="reached", contacted_at="2026-12-30T15:00:00Z")
+    with ThreadPoolExecutor(10) as ex:
+        rs = list(ex.map(lambda _: post_outcome(client, "race-key", **body), range(30)))
+    assert sorted({r.status_code for r in rs}) == [200, 201]
+    assert [r.status_code for r in rs].count(201) == 1
+    assert len({r.json()["outcome_id"] for r in rs}) == 1
+    assert client.get("/admin/status").json()["tenants"]["lcpa"]["outcomes"] == 1
