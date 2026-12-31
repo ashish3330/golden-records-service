@@ -265,3 +265,27 @@ def test_claim_note_casing_and_spacing_still_closes_gap(db):
     ingest_payload(db, T, claims({"mbr_id": "SYN-M-000001", "code": "EED", "service_date": "2026-12-15",
                                   "note": "closes_gap"}))
     assert db.connect().execute("SELECT COUNT(*) FROM claims").fetchone()[0] == 1
+
+
+def test_replays_are_counted_but_change_nothing(db):
+    ingest_payload(db, T, load("recent_claims.json"), "c")
+    before = golden_snapshot(db)
+    for _ in range(3):
+        ingest_payload(db, T, load("recent_claims.json"), "c")
+    row = db.connect().execute("SELECT replays, records_new FROM ingest_files").fetchone()
+    assert (row["replays"], row["records_new"]) == (3, 8)
+    assert golden_snapshot(db) == before
+
+
+def test_old_database_is_migrated(tmp_path):
+    import sqlite3
+    from app.db import Database
+    p = str(tmp_path / "old.db")
+    c = sqlite3.connect(p)
+    c.execute("CREATE TABLE ingest_files (tenant_id TEXT, sha256 TEXT, filename TEXT, kind TEXT, records_total INT,"
+              " records_new INT, records_rejected INT, members_changed INT, ingested_at TEXT,"
+              " PRIMARY KEY (tenant_id, sha256))")
+    c.commit(); c.close()
+    db2 = Database(p)
+    cols = {r[1] for r in db2.connect().execute("PRAGMA table_info(ingest_files)")}
+    assert {"replays", "last_replayed_at"} <= cols

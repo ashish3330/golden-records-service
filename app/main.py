@@ -1,7 +1,6 @@
 """HTTP API for tenant-scoped golden member records."""
 from __future__ import annotations
 
-import html
 import json
 import logging
 import os
@@ -17,7 +16,7 @@ from typing import Any
 from fastapi import Body, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 
-from . import logging_setup
+from . import admin, logging_setup
 from . import normalize as n
 from .db import Database
 from .merge import IngestError, ingest_payload
@@ -150,68 +149,20 @@ def create_app(db_path: str | None = None, seed_dir: str | None = None, seed_ten
         return JSONResponse({"status": "ready" if ok else "not_ready"}, status_code=200 if ok else 503)
 
     def _status() -> dict:
-        conn = db().connect()
-        tenants = {}
-        q = lambda sql: {r[0]: r[1] for r in conn.execute(sql)}  # noqa: E731
-        members = q("SELECT tenant_id, COUNT(*) FROM members GROUP BY tenant_id")
-        obs = q("SELECT tenant_id, COUNT(*) FROM member_observations GROUP BY tenant_id")
-        claims = q("SELECT tenant_id, COUNT(*) FROM claims GROUP BY tenant_id")
-        orphan = q("SELECT c.tenant_id, COUNT(DISTINCT c.mbr_id) FROM claims c LEFT JOIN members m"
-                   " ON m.tenant_id=c.tenant_id AND m.mbr_id=c.mbr_id WHERE m.mbr_id IS NULL GROUP BY c.tenant_id")
-        outcomes = q("SELECT tenant_id, COUNT(*) FROM outcomes GROUP BY tenant_id")
-        dead = q("SELECT tenant_id, COUNT(*) FROM dead_letters GROUP BY tenant_id")
-        audits = q("SELECT tenant_id, COUNT(*) FROM merge_audit GROUP BY tenant_id")
-        files = q("SELECT tenant_id, COUNT(*) FROM ingest_files GROUP BY tenant_id")
-        for t in sorted(set(members) | set(claims) | set(outcomes) | set(dead) | set(files)):
-            consent, dq, contactable, open_gaps = Counter(), Counter(), 0, Counter()
-            for row in conn.execute("SELECT golden_json FROM members WHERE tenant_id=?", (t,)):
-                g = _golden(row)
-                consent[g["consent_status"]] += 1
-                contactable += g["contactable"]
-                dq.update(g["dq_flags"])
-                open_gaps.update(g["open_gaps"])
-            last = conn.execute("SELECT filename, kind, ingested_at, records_new, records_rejected FROM ingest_files"
-                                " WHERE tenant_id=? ORDER BY ingested_at DESC, rowid DESC LIMIT 1", (t,)).fetchone()
-            tenants[t] = {
-                "members": members.get(t, 0), "member_observations": obs.get(t, 0), "claims": claims.get(t, 0),
-                "claims_for_unknown_members": orphan.get(t, 0), "outcomes": outcomes.get(t, 0),
-                "dead_letters": dead.get(t, 0), "merge_audit_entries": audits.get(t, 0),
-                "files_ingested": files.get(t, 0), "contactable_members": contactable,
-                "consent": dict(consent), "open_gaps": dict(open_gaps), "dq_flags": dict(dq.most_common()),
-                "last_ingest": dict(last) if last else None,
-            }
+        now = datetime.now(timezone.utc)
         return {"service": "golden-records", "ready": state["ready"], "started_at": state["started_at"],
-                "seed": state["seed"], "tenants": tenants}
+                "generated_at": n.iso_utc(now), "seed": state["seed"],
+                "tenants": admin.collect(db().connect(), now)}
 
     @app.get("/admin/status", tags=["ops"])
     def admin_status():
         return _status()
 
     @app.get("/admin", response_class=HTMLResponse, tags=["ops"])
-    def admin_view():
+    def admin_view(tenant: str | None = None):
         s = _status()
-        e = html.escape
-        rows = []
-        for t, v in s["tenants"].items():
-            li = v["last_ingest"] or {}
-            kv = lambda d: "<br>".join(f"{e(str(k))}: {e(str(c))}" for k, c in d.items()) or "–"  # noqa: E731
-            rows.append(
-                f"<tr><td>{e(t)}</td><td>{v['members']}</td><td>{v['contactable_members']}</td><td>{v['claims']}"
-                f" ({v['claims_for_unknown_members']} unmatched)</td><td>{v['outcomes']}</td><td>{v['dead_letters']}</td>"
-                f"<td>{v['files_ingested']}</td><td>{e(str(li.get('filename')))}<br><small>{e(str(li.get('ingested_at')))}"
-                f"</small></td><td>{kv(v['consent'])}</td><td>{kv(v['open_gaps'])}</td><td>{kv(v['dq_flags'])}</td></tr>")
-        body = "".join(rows) or "<tr><td colspan=11>No data ingested yet</td></tr>"
-        return f"""<!doctype html><html><head><meta charset=utf-8><title>Golden records · status</title>
-<meta name=viewport content="width=device-width,initial-scale=1">
-<style>body{{font:14px/1.45 system-ui,sans-serif;margin:2rem;color:#1a1a1a}}table{{border-collapse:collapse;width:100%}}
-td,th{{border:1px solid #ddd;padding:.45rem .6rem;text-align:left;vertical-align:top}}th{{background:#f4f4f4}}
-.ok{{color:#0a7d32}}.bad{{color:#b00020}}small{{color:#666}}</style></head><body>
-<h1>Golden-record service</h1>
-<p>Status: <b class="{'ok' if s['ready'] else 'bad'}">{'ready' if s['ready'] else 'not ready'}</b> ·
-started {e(s['started_at'])} · <a href="/admin/status">JSON</a> · <a href="/metrics">metrics</a> · <a href="/docs">API docs</a></p>
-<table><tr><th>Tenant</th><th>Members</th><th>Contactable</th><th>Claims</th><th>Outcomes</th><th>Dead letters</th>
-<th>Files</th><th>Last ingest</th><th>Consent</th><th>Open gaps</th><th>Data-quality flags</th></tr>{body}</table>
-</body></html>"""
+        selected = tenant if tenant in s["tenants"] else next(iter(s["tenants"]), None)
+        return admin.render(s, selected)
 
     @app.get("/metrics", response_class=PlainTextResponse, tags=["ops"])
     def metrics():

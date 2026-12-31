@@ -286,6 +286,9 @@ def ingest_payload(db, tenant: str, payload: Any, filename: str | None = None) -
         seen = conn.execute(
             "SELECT * FROM ingest_files WHERE tenant_id=? AND sha256=?", (tenant, file_hash)).fetchone()
         if seen:
+            # Bookkeeping only: golden records, claims and audit are untouched.
+            conn.execute("UPDATE ingest_files SET replays = replays + 1, last_replayed_at = ? WHERE tenant_id=? AND sha256=?",
+                         (_now(), tenant, file_hash))
             log.info("ingest_duplicate_file", extra={"tenant": tenant, "file": filename, "sha256": file_hash})
             return {"status": "duplicate", "kind": kind, "sha256": file_hash, "records_total": len(rows),
                     "records_new": 0, "records_rejected": 0, "members_changed": 0}

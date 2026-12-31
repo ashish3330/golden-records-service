@@ -137,3 +137,13 @@ def test_outcome_input_validation_regressions(client):
 def test_worklist_accepts_unencoded_plus_offset(client):
     r = client.get(f"{B}/worklist/Jackson D.?as_of=2026-12-31T00:00:00+00:00")
     assert r.status_code == 200 and r.json()["as_of"] == "2026-12-31T00:00:00Z"
+
+
+def test_admin_page_shows_breakdowns_without_member_data(client):
+    page = client.get("/admin").text
+    for text in ("Care managers", "Ingest history", "Replays ignored", "Consent", "Data-quality flags", "Jackson D."):
+        assert text in page
+    assert "SYN-M-" not in page and "(585)" not in page          # aggregates only, no PHI
+    s = client.get("/admin/status").json()["tenants"]["lcpa"]
+    assert s["replays_ignored"] == 0 and len(s["ingest_history"]) == 4
+    assert sum(c["members"] for c in s["care_managers"]) == 112

@@ -16,7 +16,7 @@ All data is synthetic.
 # local
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-pytest -q                                   # 72 tests: merge, idempotency, event time, priority, rate limit, API
+pytest -q                                   # 80 tests: merge, idempotency, event time, priority, rate limit, admin, API
 ./scripts/e2e.sh                            # 40 end-to-end checks against a real uvicorn (auth, replay, outcomes, 429, restart)
 uvicorn app.main:app --reload               # http://localhost:8000/admin  · /docs
 
@@ -43,7 +43,7 @@ Because ingest is idempotent, restarts are safe.
 |---|---|---|
 | GET | `/healthz` | Liveness |
 | GET | `/readyz` | 503 until the DB is open and the seed ingest has finished |
-| GET | `/admin` · `/admin/status` | HTML / JSON: counts, consent mix, open gaps, DQ flags, last ingest per tenant (no PHI) |
+| GET | `/admin` · `/admin/status` | HTML dashboard / JSON: KPIs, consent and data-quality breakdowns, per-care-manager worklist sizes, ingest history with replay counts, outcomes and dead letters by type. Aggregates only, no PHI; `?tenant=` switches tenant |
 | GET | `/metrics` | Prometheus text format |
 | POST | `/v1/tenants/{t}/ingest?filename=` | Body = one raw export file. Returns `ingested` or `duplicate` |
 | GET | `/v1/tenants/{t}/members/{mbr_id}` | Golden record including `gaps`, `consent_status`, `dq_flags`, sources |

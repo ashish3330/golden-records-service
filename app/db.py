@@ -18,6 +18,8 @@ CREATE TABLE IF NOT EXISTS ingest_files (
     records_rejected INTEGER NOT NULL,
     members_changed INTEGER NOT NULL,
     ingested_at TEXT NOT NULL,
+    replays INTEGER NOT NULL DEFAULT 0,
+    last_replayed_at TEXT,
     PRIMARY KEY (tenant_id, sha256)
 );
 
@@ -110,6 +112,10 @@ class Database:
         self._local = threading.local()
         with self.connect() as conn:
             conn.executescript(SCHEMA)
+            cols = {r[1] for r in conn.execute("PRAGMA table_info(ingest_files)")}
+            for col, ddl in (("replays", "INTEGER NOT NULL DEFAULT 0"), ("last_replayed_at", "TEXT")):
+                if col not in cols:  # forward-migrate databases created before these columns existed
+                    conn.execute(f"ALTER TABLE ingest_files ADD COLUMN {col} {ddl}")
 
     def connect(self) -> sqlite3.Connection:
         conn = getattr(self._local, "conn", None)
