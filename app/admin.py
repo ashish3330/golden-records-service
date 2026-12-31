@@ -22,6 +22,7 @@ DQ_LABELS = {
     "invalid_gap_codes_dropped": "Junk gap codes dropped",
     "unparseable_last_contact_at": "Unparseable last_contact_at",
     "unparseable_deceased_date": "Unparseable deceased_date",
+    "name_changed_across_sources": "Name differs between source records (identity check)",
 }
 CONSENT_LABELS = {"contactable": "Contactable", "unknown": "Unknown (excluded)", "opted_out": "Opted out"}
 

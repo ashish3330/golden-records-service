@@ -26,7 +26,8 @@ from .ratelimit import TokenBucketLimiter
 
 log = logging.getLogger("golden.api")
 TENANT_RE = r"^[a-z0-9][a-z0-9_-]{0,62}$"
-SEED_ORDER = ("recent_claims.json", "members_page_1.json", "members_page_2.json", "members_page_3.json")
+SEED_ORDER = ("recent_claims.json", "members_page_1.json", "members_page_2.json", "members_page_3.json",
+              "members_v2_delta.json")
 
 
 def _parse_keys(raw: str | None) -> dict[str, str]:
