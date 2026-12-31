@@ -23,6 +23,7 @@ from .db import Database
 from .merge import IngestError, ingest_payload
 from .outcomes import OutcomeError, record_outcome
 from .priority import build_worklist
+from .ratelimit import TokenBucketLimiter
 
 log = logging.getLogger("golden.api")
 TENANT_RE = r"^[a-z0-9][a-z0-9_-]{0,62}$"
@@ -40,12 +41,18 @@ def _parse_keys(raw: str | None) -> dict[str, str]:
 
 
 def create_app(db_path: str | None = None, seed_dir: str | None = None, seed_tenant: str | None = None,
-               api_keys: str | None = None) -> FastAPI:
+               api_keys: str | None = None, rate_limit: tuple[float, int] | None = None,
+               rate_limit_clock=None) -> FastAPI:
     logging_setup.configure(os.getenv("LOG_LEVEL", "INFO"))
     db_path = db_path or os.getenv("DB_PATH", "var/golden.db")
     seed_dir = seed_dir if seed_dir is not None else os.getenv("SEED_DIR", "data")
     seed_tenant = seed_tenant or os.getenv("SEED_TENANT", "lcpa")
     keys = _parse_keys(api_keys if api_keys is not None else os.getenv("API_KEYS"))
+    if rate_limit is None and os.getenv("RATE_LIMIT_ENABLED", "true").lower() != "false":
+        rate_limit = (float(os.getenv("RATE_LIMIT_RPS", "10")), int(os.getenv("RATE_LIMIT_BURST", "20")))
+    limiter = (TokenBucketLimiter(*rate_limit, **({"clock": rate_limit_clock} if rate_limit_clock else {}))
+               if rate_limit and rate_limit[0] > 0 else None)
+    trust_proxy = os.getenv("TRUST_PROXY", "false").lower() == "true"
     state: dict[str, Any] = {"ready": False, "started_at": n.iso_utc(datetime.now(timezone.utc)),
                              "requests": Counter(), "seed": None}
 
@@ -73,6 +80,31 @@ def create_app(db_path: str | None = None, seed_dir: str | None = None, seed_ten
         return state["db"]
 
     # ------------------------------------------------------------------ #
+    # Registered first => runs inside request_log, so 429s are still logged and counted.
+    @app.middleware("http")
+    async def rate_limit_mw(request: Request, call_next):
+        parts = request.url.path.split("/")
+        if limiter is None or len(parts) < 4 or parts[1:3] != ["v1", "tenants"]:
+            return await call_next(request)  # ops endpoints (/healthz, /readyz, /admin, /metrics) are exempt
+        tenant = parts[3]
+        auth = request.headers.get("authorization") or ""
+        cred = request.headers.get("x-api-key") or (auth[7:] if auth.lower().startswith("bearer ") else None)
+        if cred:
+            client = "key:" + n.sha256_of(cred)[:16]  # never keep raw keys in memory maps / logs
+        else:
+            fwd = request.headers.get("x-forwarded-for") if trust_proxy else None
+            client = "ip:" + (fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "unknown"))
+        d = limiter.check(f"{tenant}|{client}")
+        headers = {"X-RateLimit-Limit": str(d.limit), "X-RateLimit-Remaining": str(d.remaining)}
+        if not d.allowed:
+            headers["Retry-After"] = limiter.retry_after_header(d)
+            log.warning("rate_limited", extra={"tenant": tenant, "client": client, "retry_after_s": round(d.retry_after, 3)})
+            return JSONResponse({"detail": "rate limit exceeded", "retry_after_seconds": round(d.retry_after, 3)},
+                                status_code=429, headers=headers)
+        response = await call_next(request)
+        response.headers.update(headers)
+        return response
+
     @app.middleware("http")
     async def request_log(request: Request, call_next):
         rid = request.headers.get("x-request-id") or uuid.uuid4().hex[:16]
@@ -83,7 +115,7 @@ def create_app(db_path: str | None = None, seed_dir: str | None = None, seed_ten
             log.exception("unhandled_error", extra={"request_id": rid, "path": request.url.path})
             response = JSONResponse({"detail": "internal error", "request_id": rid}, status_code=500)
         route = request.scope.get("route")
-        template = getattr(route, "path", "unmatched")
+        template = getattr(route, "path", "rate_limited" if response.status_code == 429 else "unmatched")
         state["requests"][(request.method, template, response.status_code)] += 1
         response.headers["x-request-id"] = rid
         log.info("request", extra={

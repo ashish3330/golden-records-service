@@ -16,7 +16,7 @@ All data is synthetic.
 # local
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-pytest -q                                   # 59 tests: merge, idempotency, event time, priority, API
+pytest -q                                   # 68 tests: merge, idempotency, event time, priority, rate limit, API
 uvicorn app.main:app --reload               # http://localhost:8000/admin  Â· /docs
 
 # docker
@@ -32,6 +32,8 @@ Because ingest is idempotent, restarts are safe.
 | `DB_PATH` | `var/golden.db` | SQLite file |
 | `SEED_DIR` / `SEED_TENANT` | `data` / `lcpa` | Exports loaded at boot. Set `SEED_DIR=` (empty) to skip |
 | `API_KEYS` | *(empty = auth off)* | `key1:tenantA,key2:tenantB`. Send as `X-API-Key` or `Authorization: Bearer` |
+| `RATE_LIMIT_RPS` / `RATE_LIMIT_BURST` | `10` / `20` | Token bucket per tenant + client (API key, else IP). `RATE_LIMIT_ENABLED=false` turns it off |
+| `TRUST_PROXY` | `false` | Use the first `X-Forwarded-For` hop as client IP (set behind a load balancer) |
 | `LOG_LEVEL` | `INFO` | JSON logs on stdout |
 
 ## API
@@ -56,6 +58,18 @@ curl -X POST localhost:8000/v1/tenants/lcpa/outcomes -H 'Idempotency-Key: 7f3câ€
   -H 'content-type: application/json' \
   -d '{"mbr_id":"SYN-M-855440","outcome":"reached","contacted_at":"2026-12-30T15:00:00Z","care_manager":"Jackson D."}'
 ```
+
+### Rate limiting
+
+All `/v1/tenants/...` routes go through an in-process **token bucket** (`app/ratelimit.py`). Each client gets its
+own bucket per tenant; the client is identified by its API key (hashed) or, without one, by its IP. The defaults are
+10 requests/s with a burst of 20, matching the upstream Northstar contract in `metadata.json`. When the bucket is
+empty the response is **429** with `Retry-After`; every response carries `X-RateLimit-Limit` and
+`X-RateLimit-Remaining`. Ops endpoints (`/healthz`, `/readyz`, `/admin`, `/metrics`) are exempt so probes never fail
+under load. A 429 is decided before the handler runs, so a throttled `POST /outcomes` stores nothing and the client
+can safely retry it with the same `Idempotency-Key`. The 429 count shows in `/metrics` as `route="rate_limited"`.
+The buckets live in process memory: with several replicas each one limits separately, so a shared store
+(Redis) would be needed. That's on the cut list.
 
 ## How the merge works
 
@@ -139,7 +153,8 @@ are **kept** and applied once the member arrives (out-of-order arrival). The adm
   instead, through the seed or `POST /ingest`.
 - A queue or async ingest worker. Ingest is synchronous per file. See the architecture note.
 - Probabilistic or fuzzy identity matching. Not needed here because `mbr_id` is unique and stable.
-- Rotating real auth (OIDC/JWT), per-user care-manager scoping, rate limiting.
+- Rotating real auth (OIDC/JWT), per-user care-manager scoping.
+- Distributed rate limiting (Redis) across replicas and per-route costs (e.g. ingest weighted higher).
 - Replaying dead letters after a fix; retention and PHI-redaction policy for logs and the audit trail.
 - Worklist pagination with stable cursors, and an "attempts this week" cap.
 - Migrations tooling (the schema is `CREATE IF NOT EXISTS`).

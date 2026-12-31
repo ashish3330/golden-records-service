@@ -1,3 +1,7 @@
+import os
+
+os.environ.setdefault("RATE_LIMIT_ENABLED", "false")  # functional tests; limiter has its own tests
+
 from fastapi.testclient import TestClient
 
 from app.main import create_app
