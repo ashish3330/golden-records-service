@@ -16,8 +16,8 @@ All data is synthetic.
 # local
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-pytest -q                                   # 87 tests: merge, idempotency, event time, priority, rate limit, admin, API
-./scripts/e2e.sh                            # 40 end-to-end checks against a real uvicorn (auth, replay, outcomes, 429, restart)
+pytest -q                                   # 107 tests: merge, idempotency, event time, v1+v2 schemas, priority, rate limit, admin, API
+./scripts/e2e.sh                            # 45 end-to-end checks against a real uvicorn (auth, replay, outcomes, 429, restart)
 uvicorn app.main:app --reload               # http://localhost:8000/admin  · /docs
 
 # docker
@@ -37,6 +37,7 @@ Because ingest is idempotent, restarts are safe.
 | `TRUST_PROXY` | `false` | Take the client IP from `X-Forwarded-For` (set behind a load balancer such as Render's) |
 | `TRUSTED_PROXY_HOPS` | `1` | How many proxies append to `X-Forwarded-For`. The IP is read that many entries from the **right**, because entries to the left are client-supplied and can be forged |
 | `INGEST_API_KEY` | *(empty = open)* | If set, `POST /ingest` requires a matching `X-Ingest-Key` header, even when read auth is off. Set it on a public demo so nobody can overwrite data |
+| `INGEST_V2_ENABLED` | `true` | Feature flag for member export v2. `false` rejects v2 files with 422; v1 is unaffected |
 | `MAX_BODY_BYTES` | `10485760` (10 MB) | Larger request bodies get 413 before they are parsed |
 | `LOG_LEVEL` | `INFO` | JSON logs on stdout |
 
@@ -77,6 +78,32 @@ can safely retry it with the same `Idempotency-Key`. The 429 count shows in `/me
 The buckets live in process memory, so with several replicas each one would limit separately. The proposed
 approach for scaling (see [ARCHITECTURE.md](ARCHITECTURE.md)) is a gateway and load balancer in front of horizontally
 scaled replicas, with the token bucket moved to a shared Redis so the limit holds across instances.
+
+## Member export v2 (alongside v1)
+
+Northstar shipped export v2 (`data/schema_v2_changes.md`). v1 stops after 2026-12-20; both arrive during the overlap,
+sometimes for the same member.
+
+- **Versioned adapter** (`app/adapters.py`): v2 pages are detected by `schema_version: "2"` and each record is
+  mapped onto the internal v1-shaped record. Merge, golden record and API are unchanged, so the downstream
+  contract is stable. A v3 would be one more adapter.
+- **One timeline:** v1 records count at the end of their `snapshot_date`; v2 records at their own
+  `source_updated_at`. The newest event wins whichever schema it came from, so a v1 file dated after a v2
+  update still wins during the overlap.
+- **Mapping decisions:** `consent.outreach` `granted` → contactable, `revoked` → opted out, anything else → unknown
+  (not contactable). Only gap `status: "open"` counts as open; an explicit `closed` is reported as closed.
+  `last_touch.outcome` `left_voicemail` → `voicemail` (API vocabulary). `+1-409-…` phones normalise to the same format.
+- **v1 untouched:** v1 records hash exactly as before, so replays stay no-ops and nothing duplicates. A test checks
+  that v1 golden records are byte-identical to a baseline captured before the change, and an old database
+  upgraded in place keeps every v1-only member unchanged.
+- **Flag + rollback:** `INGEST_V2_ENABLED=false` rejects v2 files. `python -m app.rollback_v2 --db var/golden.db`
+  deletes only v2 records and rebuilds the affected members, which restores the exact pre-v2 state (claims and
+  outcomes are kept).
+
+v2 data issues found: the same `member_id` appears twice in one file (`SYN-M-490239`, newer wins); 3 members have a
+**different name and phone in v2 than in v1** (newest kept, flagged `name_changed_across_sources` for review); a
+new member is deceased (excluded from worklists); an invalid record without `source_updated_at` is dead-lettered,
+because it can't be ordered.
 
 ## How the merge works
 
@@ -188,6 +215,7 @@ endpoint with malformed input, and reviewing how it behaves behind Render's prox
 - Replaying dead letters after a fix; retention and PHI-redaction policy for logs and the audit trail.
 - Worklist pagination with stable cursors, and an "attempts this week" cap.
 - Migrations tooling (the schema is `CREATE IF NOT EXISTS`).
+- v2: a re-consent path for opt-outs, an identity-review queue for `name_changed_across_sources`, and a hard v1 cut-off (old v1 files can still be replayed on purpose).
 
 ## Deploy (Render) and where the database lives
 
