@@ -177,5 +177,6 @@ For this submission the free tier is enough: health, readiness, admin, lookup, s
 outcomes reset when the instance restarts.
 
 Python runtime settings: build `pip install -r requirements.txt`, start
-`uvicorn app.main:app --host 0.0.0.0 --port $PORT`, env `PYTHON_VERSION=3.12.8`, health check `/healthz`.
+`uvicorn app.main:app --host 0.0.0.0 --port $PORT`, env `PYTHON_VERSION=3.12.8` and `TRUST_PROXY=true`
+(so the rate limiter sees the real client IP behind Render's proxy), health check `/healthz`.
 Or use the Docker runtime with the included Dockerfile and `render.yaml`.
