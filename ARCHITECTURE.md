@@ -1,24 +1,25 @@
-# Scaling to 5M records per tenant
+# Scaling to 5M records per tenant: proposed approach
 
-Today ingest runs inside the request. At 5M per tenant I would split it up.
+Today everything runs in one process on SQLite. At 5M members per tenant I would split it into parts that
+scale horizontally.
 
-**Queue.** `POST /ingest` (or a poller calling the vendor API, honouring its 429s) would only save the raw file to
-object storage, note its hash and put one message per page on a queue: Kafka, or SQS FIFO on AWS. I'd partition by
-tenant + member ID so all updates for one member land on the same consumer. Two workers never rebuild the same
-member at once, so I don't need a global lock.
+**Edge.** An API gateway terminates TLS and checks API keys. A load balancer spreads requests across API
+replicas. Replicas are stateless, so I add more. The rate limit moves from in-memory buckets to a
+**shared Redis**: each request runs one atomic Lua script that refills and takes a token for its tenant + API
+key, so the limit holds across every instance. If Redis is down, replicas fall back to local buckets.
 
-**Backpressure.** Workers pull a bounded batch (around 1,000 records) and acknowledge it only after the database
-commit, so a crash just means redelivery. Every write is already "insert if this content hash is new", so
-redelivery is harmless and I don't need exactly-once delivery. I'd cap in-flight batches per tenant so one
-tenant's 5M backfill can't block another tenant's daily update. If queue lag or DB latency passes a limit, the
-poller slows down and `/ingest` returns 429 with Retry-After, like the rate limiter already does. Repeatedly failing
-records go to a dead-letter queue.
+**Queue.** `POST /ingest` only stores the raw file in object storage, records its hash and queues one message
+per page on Kafka or SQS FIFO, partitioned by tenant + member ID.
+Updates for one member always reach the same worker, so two workers never rebuild the same member.
 
-**Store.** I'd move to Postgres, partitioned by tenant, with indexes on care manager and open gap and the priority
-score stored as a column. The worklist becomes an indexed query.
-Rebuilds stay per member, so cost depends on how much changed, not on tenant size.
+**Backpressure.** Workers pull bounded batches (~1,000 records) and acknowledge only after the database commit,
+so a crash means redelivery. Writes are "insert if this content hash is new", so redelivery is harmless.
+In-flight batches are capped per tenant so one 5M backfill can't starve others. When queue lag or DB latency
+passes a limit, the gateway returns 429 with Retry-After. Poison records go to a dead-letter queue.
 
-**What SQLite gives up.** One writer, so ingest and outcomes wait on each other. No replicas, so everything
-depends on one disk. Search filters run in Python, which won't work at 5M. Postgres fixes these, but I lose the
-zero-setup deploy and take on connections, partitions and migrations. The stored snapshot history also keeps
-growing, so I'd need a job to compact old snapshots.
+**Store.** Postgres, partitioned by tenant, with indexes on care manager and open gap and the priority stored as
+a column, so a worklist is an indexed query. Rebuilds stay per member, so cost follows what changed.
+
+**What SQLite gives up.** One writer, one disk, no replicas, and search filtering in Python, so it can't sit
+behind a load balancer. Postgres and Redis cost the zero-setup deploy: connections, partitions, migrations and
+two more systems to run. Snapshot history also needs periodic compaction.

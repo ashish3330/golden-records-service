@@ -69,8 +69,9 @@ empty the response is **429** with `Retry-After`; every response carries `X-Rate
 `X-RateLimit-Remaining`. Ops endpoints (`/healthz`, `/readyz`, `/admin`, `/metrics`) are exempt so probes never fail
 under load. A 429 is decided before the handler runs, so a throttled `POST /outcomes` stores nothing and the client
 can safely retry it with the same `Idempotency-Key`. The 429 count shows in `/metrics` as `route="rate_limited"`.
-The buckets live in process memory: with several replicas each one limits separately, so a shared store
-(Redis) would be needed. That's on the cut list.
+The buckets live in process memory, so with several replicas each one would limit separately. The proposed
+approach for scaling (see [ARCHITECTURE.md](ARCHITECTURE.md)) is a gateway and load balancer in front of horizontally
+scaled replicas, with the token bucket moved to a shared Redis so the limit holds across instances.
 
 ## How the merge works
 
@@ -155,7 +156,8 @@ are **kept** and applied once the member arrives (out-of-order arrival). The adm
 - A queue or async ingest worker. Ingest is synchronous per file. See the architecture note.
 - Probabilistic or fuzzy identity matching. Not needed here because `mbr_id` is unique and stable.
 - Rotating real auth (OIDC/JWT), per-user care-manager scoping.
-- Distributed rate limiting (Redis) across replicas and per-route costs (e.g. ingest weighted higher).
+- The shared-Redis rate limiter, gateway and load balancer from the proposed scaling approach (designed, not built),
+  and per-route costs (e.g. ingest weighted higher).
 - Replaying dead letters after a fix; retention and PHI-redaction policy for logs and the audit trail.
 - Worklist pagination with stable cursors, and an "attempts this week" cap.
 - Migrations tooling (the schema is `CREATE IF NOT EXISTS`).

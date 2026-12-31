@@ -1,4 +1,5 @@
-**Stack:** FastAPI and SQLite (WAL mode), Docker. Optional API keys scoped to a tenant. JSON logs. 72 unit tests plus a 40-check end-to-end script.
+**Stack:** FastAPI, SQLite (WAL), Docker, tenant-scoped API keys, JSON logs. 80 unit tests plus a 40-check
+end-to-end script.
 
 **Merge and idempotency.** Every input (member record, claim, outcome) is stored once, keyed by its content hash.
 Records are canonicalised first: gaps sorted, strings trimmed. The golden record is a pure fold over everything
@@ -33,17 +34,15 @@ when the member arrives.
 **Extras:** metrics endpoint, dead letters, a field-level merge audit trail, and a per-client token-bucket rate
 limiter (429 with Retry-After; health checks exempt).
 
-**Cut list:** pulling from the live vendor API, an async queue worker, fuzzy identity matching, OIDC auth,
-distributed (Redis) rate limiting, dead-letter replay, worklist cursor pagination, migrations tooling.
+**Cut list:** pulling from the live vendor API, an async queue worker, the shared-Redis rate limiter and
+gateway (designed, not built), fuzzy identity matching, OIDC auth, dead-letter replay, migrations tooling.
 
-**Scaling to 5M per tenant (summary of ARCHITECTURE.md):**
-- Raw files go to object storage, with one message per page on a queue partitioned by tenant and mbr_id, so
-  rebuilds of the same member never race.
-- Consumers pull bounded batches, commit after the DB commit, and cap in-flight work per tenant.
-- When lag or latency crosses a threshold, ingest returns 429 to slow producers.
-- The store moves to Postgres partitioned by tenant, with a stored priority column.
-- What SQLite gives up: a single writer, no replicas, scans in Python. Postgres costs ops effort, and the
-  observation log needs compaction.
+**Scaling to 5M per tenant: proposed approach (ARCHITECTURE.md).** A gateway and load balancer in front of
+stateless, horizontally scaled API replicas, with rate limiting in a shared Redis token bucket so it holds
+across instances. Ingest queues one message per page (Kafka or SQS FIFO) partitioned by tenant + member ID.
+Workers take bounded batches, acknowledge after commit and are capped per tenant; the gateway returns 429 when
+lag is high. Postgres partitioned by tenant replaces SQLite, which gives up concurrent writers, replicas and
+indexed search.
 
 **AI usage:** Claude Code profiled the data, scaffolded the service and drafted the tests and docs. I rejected
 the first "finished" build because it had no rate limiting despite the documented 10 req/s vendor limit, and had
