@@ -283,7 +283,8 @@ started {e(s['started_at'])} · <a href="/admin/status">JSON</a> · <a href="/me
     def worklist(care_manager: str, tenant: str = Depends(tenant_auth),
                  as_of: str | None = Query(None, description="ISO timestamp to score against (default now)"),
                  limit: int = Query(100, ge=1, le=1000)):
-        now = n.parse_ts(as_of) if as_of else datetime.now(timezone.utc)
+        # A literal "+" in a query string decodes to a space ("…T00:00:00 00:00"); undo that.
+        now = n.parse_ts(as_of.replace(" ", "+")) if as_of else datetime.now(timezone.utc)
         if now is None:
             raise HTTPException(422, "as_of must be ISO-8601")
         rows = db().connect().execute(

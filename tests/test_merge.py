@@ -239,3 +239,29 @@ def test_concurrent_replays_of_same_file(db):
         statuses = list(ex.map(lambda _: ingest_payload(db, T, load("members_page_1.json"), "p1")["status"], range(8)))
     assert statuses.count("ingested") == 1 and statuses.count("duplicate") == 7
     assert db.connect().execute("SELECT COUNT(*) FROM member_observations").fetchone()[0] == 50
+
+
+# --------------------------------------------------------------------------- #
+# Regressions found by fuzzing
+# --------------------------------------------------------------------------- #
+def test_non_string_care_manager_does_not_crash_ingest(db):
+    r = ingest_payload(db, T, page("2026-12-13", member(care_manager=42), member(mbr_id="SYN-M-000002")))
+    assert r["records_new"] == 2
+    assert golden(db, "SYN-M-000001")["care_manager"] == "42"
+
+
+def test_junk_gap_codes_are_dropped_and_flagged(db):
+    ingest_payload(db, T, page("2026-12-13", member(open_gaps=[1, None, "", "cbp "])))
+    g = golden(db, "SYN-M-000001")
+    assert g["open_gaps"] == ["CBP"] and "invalid_gap_codes_dropped" in g["dq_flags"]
+
+
+def test_claim_note_casing_and_spacing_still_closes_gap(db):
+    ingest_payload(db, T, page("2026-12-13", member(open_gaps=["EED"])))
+    ingest_payload(db, T, claims({"mbr_id": "SYN-M-000001", "code": " eed", "service_date": "2026-12-15",
+                                  "note": " Closes_Gap "}))
+    assert golden(db, "SYN-M-000001")["open_gaps"] == []
+    # and the same claim with canonical spelling is a duplicate, not a second claim
+    ingest_payload(db, T, claims({"mbr_id": "SYN-M-000001", "code": "EED", "service_date": "2026-12-15",
+                                  "note": "closes_gap"}))
+    assert db.connect().execute("SELECT COUNT(*) FROM claims").fetchone()[0] == 1

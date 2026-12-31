@@ -58,12 +58,12 @@ def fold(observations: Iterable[dict], claims: Iterable[dict], outcomes: Iterabl
     # Plain last-writer-wins fields from the newest snapshot.
     golden: dict[str, Any] = {
         "mbr_id": rec["mbr_id"],
-        "first_name": rec.get("first_name"),
-        "last_name": rec.get("last_name"),
-        "sex": rec.get("sex"),
-        "birth_year": rec.get("birth_year"),
-        "preferred_language": rec.get("preferred_language"),
-        "care_manager": (rec.get("care_manager") or "").strip() or None,
+        "first_name": n.text(rec.get("first_name")),
+        "last_name": n.text(rec.get("last_name")),
+        "sex": n.text(rec.get("sex")),
+        "birth_year": rec.get("birth_year") if isinstance(rec.get("birth_year"), int) else None,
+        "preferred_language": n.text(rec.get("preferred_language")),
+        "care_manager": n.text(rec.get("care_manager")),
         "risk_tier": n.normalize_risk_tier(rec.get("risk_tier")),
         "snapshot_as_of": latest["as_of"],
     }
@@ -71,6 +71,8 @@ def fold(observations: Iterable[dict], claims: Iterable[dict], outcomes: Iterabl
         dq.add("invalid_risk_tier")
     if golden["care_manager"] is None:
         dq.add("missing_care_manager")
+    if rec.get("_dropped_gap_entries"):
+        dq.add("invalid_gap_codes_dropped")
 
     # Phone: newest *valid* value wins; a garbled phone never erases a good one.
     golden["phone"] = None
@@ -152,7 +154,7 @@ def fold(observations: Iterable[dict], claims: Iterable[dict], outcomes: Iterabl
         events += [
             (c["service_date"], 1, "closed", f"claim:{c['code']}:{c['service_date']}")
             for c in claims
-            if c["code"] == m and c.get("note") == CLOSES_GAP
+            if c["code"] == m and n.normalize_note(c.get("note")) == CLOSES_GAP
         ]
         as_of, _, status, source = max(events)
         if status != "not_open" or any(e[2] == "open" for e in events):
@@ -304,7 +306,11 @@ def ingest_payload(db, tenant: str, payload: Any, filename: str | None = None) -
                 # Canonicalise before hashing so ["EED","CBP"] == ["CBP","EED"] on replay.
                 # Strings are trimmed too, so "Dube N. " == "Dube N.".
                 rec = {k: (v.strip() if isinstance(v, str) else v) for k, v in rec.items()}
-                rec["open_gaps"] = n.normalize_gaps(rec.get("open_gaps"))
+                raw_gaps = rec.get("open_gaps")
+                rec["open_gaps"] = n.normalize_gaps(raw_gaps)
+                if n.invalid_gap_entries(raw_gaps):
+                    rec["_dropped_gap_entries"] = sorted(
+                        repr(g) for g in raw_gaps if n.normalize_gaps([g]) == [])
                 cur = conn.execute(
                     "INSERT OR IGNORE INTO member_observations"
                     " (tenant_id, mbr_id, record_hash, as_of, record_json, source_file, first_seen_at)"
@@ -325,11 +331,12 @@ def ingest_payload(db, tenant: str, payload: Any, filename: str | None = None) -
                 mbr = rec["mbr_id"].strip()
                 code = str(rec["code"]).strip().upper()
                 sd = n.parse_date(rec["service_date"]).isoformat()
-                key = n.sha256_of([mbr, code, sd, rec.get("note")])
+                note = n.normalize_note(rec.get("note"))
+                key = n.sha256_of([mbr, code, sd, note])
                 cur = conn.execute(
                     "INSERT OR IGNORE INTO claims (tenant_id, claim_key, mbr_id, code, service_date, received_date,"
                     " note, source_file, first_seen_at) VALUES (?,?,?,?,?,?,?,?,?)",
-                    (tenant, key, mbr, code, sd, rec.get("received_date"), rec.get("note"), filename, now),
+                    (tenant, key, mbr, code, sd, n.text(rec.get("received_date")), note, filename, now),
                 )
                 if cur.rowcount:
                     new += 1

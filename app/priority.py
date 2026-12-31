@@ -46,7 +46,7 @@ def score(golden: dict, now: datetime) -> dict:
     last = n.parse_ts(golden.get("last_contact_at"))
     days = STALENESS_CAP if last is None else max(0, min(STALENESS_CAP, (now - last).days))
     reasons = [f"risk_tier_{tier}", f"{gaps}_open_gap{'s' if gaps != 1 else ''}"]
-    reasons.append("never_contacted" if last is None else f"{(now - last).days}_days_since_contact")
+    reasons.append("never_contacted" if last is None else f"{max(0, (now - last).days)}_days_since_contact")
     if not golden.get("phone"):
         reasons.append("no_valid_phone")
     if golden.get("risk_tier") is None:

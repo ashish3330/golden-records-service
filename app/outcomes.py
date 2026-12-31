@@ -23,12 +23,22 @@ def record_outcome(db, tenant: str, idem_key: str, body: dict) -> tuple[int, dic
     """Returns (http_status, response). Same key + same body replays the first response."""
     if not idem_key or len(idem_key) > 200:
         raise OutcomeError(400, "Idempotency-Key header is required (max 200 chars)")
-    mbr_id = str(body.get("mbr_id") or "").strip()
+    raw_id = body.get("mbr_id")
+    if not isinstance(raw_id, str) or not raw_id.strip():
+        raise OutcomeError(422, "mbr_id is required (string)")
+    mbr_id = raw_id.strip()
     outcome = str(body.get("outcome") or "").strip().lower()
     if outcome not in ALLOWED_OUTCOMES:
         raise OutcomeError(422, f"outcome must be one of {sorted(ALLOWED_OUTCOMES)}")
+    for field, max_len in (("care_manager", 200), ("notes", 2000)):
+        v = body.get(field)
+        if v is not None and (not isinstance(v, str) or len(v) > max_len):
+            raise OutcomeError(422, f"{field} must be a string of at most {max_len} characters")
     now = datetime.now(timezone.utc)
-    contacted = n.parse_ts(body.get("contacted_at")) if body.get("contacted_at") else now
+    raw_ts = body.get("contacted_at")
+    if raw_ts is not None and not isinstance(raw_ts, str):
+        raise OutcomeError(422, "contacted_at must be an ISO-8601 timestamp")
+    contacted = n.parse_ts(raw_ts) if raw_ts else now
     if contacted is None:
         raise OutcomeError(422, "contacted_at must be an ISO-8601 timestamp")
     if (contacted - now).total_seconds() > 300:

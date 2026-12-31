@@ -120,3 +120,20 @@ def test_concurrent_outcome_retries_store_exactly_one(client):
     assert [r.status_code for r in rs].count(201) == 1
     assert len({r.json()["outcome_id"] for r in rs}) == 1
     assert client.get("/admin/status").json()["tenants"]["lcpa"]["outcomes"] == 1
+
+
+def test_outcome_input_validation_regressions(client):
+    assert post_outcome(client, "v1", outcome="reached").status_code == 422          # no mbr_id
+    assert post_outcome(client, "v2", mbr_id=5, outcome="reached").status_code == 422
+    assert post_outcome(client, "v3", mbr_id="SYN-M-855440", outcome="reached",
+                        care_manager={"a": 1}).status_code == 422                     # was a 500
+    assert post_outcome(client, "v4", mbr_id="SYN-M-855440", outcome="reached",
+                        notes="x" * 2001).status_code == 422
+    assert post_outcome(client, "v5", mbr_id="SYN-M-855440", outcome="reached",
+                        contacted_at=12345).status_code == 422
+    assert client.get("/admin/status").json()["tenants"]["lcpa"]["outcomes"] == 0
+
+
+def test_worklist_accepts_unencoded_plus_offset(client):
+    r = client.get(f"{B}/worklist/Jackson D.?as_of=2026-12-31T00:00:00+00:00")
+    assert r.status_code == 200 and r.json()["as_of"] == "2026-12-31T00:00:00Z"

@@ -12,6 +12,7 @@ from datetime import date, datetime, time, timezone
 from typing import Any
 
 MBR_ID_RE = re.compile(r"^SYN-M-\d{6}$")
+MEASURE_RE = re.compile(r"^[A-Z][A-Z0-9]{1,7}$")
 
 # outreach_opt_out arrives in at least seven spellings. Anything not listed
 # (including blank / null) is "unknown" and is treated as *not* contactable.
@@ -89,12 +90,33 @@ def end_of_day_utc(d: date) -> datetime:
 
 
 def normalize_gaps(raw: Any) -> list[str] | None:
-    """Sorted, de-duplicated, upper-cased measure codes. None if not a list."""
+    """Sorted, de-duplicated, upper-cased measure codes. None if not a list.
+
+    Anything that is not a plausible measure code (numbers, nulls, blanks) is dropped;
+    see invalid_gap_entries() for flagging.
+    """
     if raw is None:
         return []
     if not isinstance(raw, list):
         return None
-    return sorted({str(g).strip().upper() for g in raw if str(g).strip()})
+    return sorted({g.strip().upper() for g in raw if isinstance(g, str) and MEASURE_RE.match(g.strip().upper())})
+
+
+def invalid_gap_entries(raw: Any) -> bool:
+    return isinstance(raw, list) and any(
+        not (isinstance(g, str) and MEASURE_RE.match(g.strip().upper())) for g in raw)
+
+
+def text(raw: Any) -> str | None:
+    """Coerce a free-text field to a trimmed string (or None if blank/missing)."""
+    if raw is None or isinstance(raw, (dict, list)):
+        return None
+    s = str(raw).strip()
+    return s or None
+
+
+def normalize_note(raw: Any) -> str | None:
+    return text(raw).lower() if text(raw) else None
 
 
 def normalize_risk_tier(raw: Any) -> int | None:
