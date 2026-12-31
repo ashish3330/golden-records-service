@@ -1,24 +1,24 @@
 # Scaling to 5M records per tenant
 
-**Ingest path.** The API stops ingesting inline. `POST /ingest` (or a vendor poller that respects 429 and
-Retry-After) writes the raw file to object storage, records `(tenant, sha256)`, and enqueues one message per page
-on a partitioned queue (Kafka/Redpanda, or SQS FIFO with `MessageGroupId=tenant:hash(mbr_id)`). Partitioning by
-member keeps every rebuild of a member on one consumer, so per-member rebuilds never race, and no global lock is
-needed.
+Today ingest runs inside the request. At 5M per tenant I would split it up.
 
-**Backpressure.** Consumers pull in bounded batches (say 1,000 records), commit offsets only after the DB
-transaction commits, and cap in-flight batches per tenant, so one tenant's 5M backfill can't starve another tenant's
-daily delta. When consumer lag or DB p95 latency crosses a threshold, the poller slows down and `POST /ingest`
-returns 429 with Retry-After. Poison records go to a dead-letter topic after N retries. Replays stay safe because
-every write is still `INSERT … ON CONFLICT DO NOTHING` on content keys. Exactly-once delivery isn't needed.
+**Queue.** `POST /ingest` (or a poller calling the vendor API, honouring its 429s) would only save the raw file to
+object storage, note its hash and put one message per page on a queue: Kafka, or SQS FIFO on AWS. I'd partition by
+tenant + member ID so all updates for one member land on the same consumer. Two workers never rebuild the same
+member at once, so I don't need a global lock.
 
-**Store.** Postgres, with tables partitioned by `tenant_id`. Golden rows go in typed columns plus JSONB, with
-`(tenant_id, care_manager)` and `(tenant_id, open_gap)` indexes. Worklists come from a materialised priority
-column, so they're served in O(page) instead of a full scan. Rebuilds stay per member (only the members touched in a
-batch), so cost scales with the delta, not the tenant.
+**Backpressure.** Workers pull a bounded batch (around 1,000 records) and acknowledge it only after the database
+commit, so a crash just means redelivery. Every write is already "insert if this content hash is new", so
+redelivery is harmless and I don't need exactly-once delivery. I'd cap in-flight batches per tenant so one
+tenant's 5M backfill can't block another tenant's daily update. If queue lag or DB latency passes a limit, the
+poller slows down and `/ingest` returns 429 with Retry-After, like the rate limiter already does. Repeatedly failing
+records go to a dead-letter queue.
 
-**What SQLite gives up today.** A single writer: ingest and outcomes serialise. No horizontal scale and no
-replicas; the data lives on one disk with whatever durability the volume has. Search filters run in Python over
-JSON, which is fine for 112 rows and not for 5M. Postgres gives up the zero-ops deploy and adds connection
-management, partition maintenance and migrations. The append-only observation log also grows without bound, so
-compacting superseded snapshots once a rebuild is final becomes necessary.
+**Store.** I'd move to Postgres, partitioned by tenant, with indexes on care manager and open gap and the priority
+score stored as a column. The worklist becomes an indexed query.
+Rebuilds stay per member, so cost depends on how much changed, not on tenant size.
+
+**What SQLite gives up.** One writer, so ingest and outcomes wait on each other. No replicas, so everything
+depends on one disk. Search filters run in Python, which won't work at 5M. Postgres fixes these, but I lose the
+zero-setup deploy and take on connections, partitions and migrations. The stored snapshot history also keeps
+growing, so I'd need a job to compact old snapshots.
