@@ -96,7 +96,12 @@ def fold(observations: Iterable[dict], claims: Iterable[dict], outcomes: Iterabl
     for oc in outcomes:
         if oc["outcome"] in OPT_OUT_OUTCOMES:
             consent_events.append((oc["contacted_at"], 1, n.CONSENT_OPTED_OUT, "outcome:" + oc["outcome_id"]))
-    if consent_events:
+    our_opt_outs = [e for e in consent_events if e[1] == 1]
+    if our_opt_outs:
+        # The member told *us* to stop. Vendor snapshots lag behind our calls, so a later "N" from the
+        # vendor must not re-enable contact. Only an explicit re-consent process (not built) could.
+        _, _, golden["consent_status"], golden["consent_source"] = max(our_opt_outs)
+    elif consent_events:
         _, _, golden["consent_status"], golden["consent_source"] = max(consent_events)
     else:
         golden["consent_status"], golden["consent_source"] = n.CONSENT_UNKNOWN, None
@@ -121,9 +126,9 @@ def fold(observations: Iterable[dict], claims: Iterable[dict], outcomes: Iterabl
             continue
         if ts is None:
             continue
-        snap_eod = n.end_of_day_utc(n.parse_date(o["as_of"]))
-        if ts > snap_eod:
-            # A contact "after" the export was taken cannot be real; quarantine it.
+        if n.local_date(r.get("last_contact_at")) > n.parse_date(o["as_of"]):
+            # A contact dated after the export was taken cannot be real; quarantine it.
+            # Compared on the contact's own local date, so 20:00 Central on the snapshot day is fine.
             dq.add("last_contact_after_snapshot")
             golden["last_contact_rejected"] = n.iso_utc(ts)
             continue

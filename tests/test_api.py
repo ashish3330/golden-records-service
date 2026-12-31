@@ -147,3 +147,30 @@ def test_admin_page_shows_breakdowns_without_member_data(client):
     s = client.get("/admin/status").json()["tenants"]["lcpa"]
     assert s["replays_ignored"] == 0 and len(s["ingest_history"]) == 4
     assert sum(c["members"] for c in s["care_managers"]) == 112
+
+
+def test_ingest_key_protects_writes_even_with_read_auth_off(tmp_path, monkeypatch):
+    monkeypatch.setenv("INGEST_API_KEY", "ingest-secret")
+    app = create_app(db_path=str(tmp_path / "ik.db"), seed_dir=str(DATA), seed_tenant="lcpa", api_keys="")
+    evil = {"snapshot_date": "2027-01-01", "data": [{"mbr_id": "SYN-M-799295", "care_manager": "Hacker", "open_gaps": []}]}
+    with TestClient(app) as c:
+        assert c.post(f"{B}/ingest", json=evil).status_code == 401
+        assert c.post(f"{B}/ingest", json=evil, headers={"X-Ingest-Key": "wrong"}).status_code == 401
+        assert c.get(f"{B}/members/SYN-M-799295").json()["care_manager"] == "Jackson D."
+        assert c.get("/readyz").status_code == 200                       # boot seed is unaffected
+        ok = c.post(f"{B}/ingest", json=evil, headers={"X-Ingest-Key": "ingest-secret"})
+        assert ok.status_code == 200
+
+
+def test_oversized_body_is_rejected_with_413(tmp_path, monkeypatch):
+    monkeypatch.setenv("MAX_BODY_BYTES", "1000")
+    app = create_app(db_path=str(tmp_path / "big.db"), seed_dir="", seed_tenant="lcpa", api_keys="")
+    with TestClient(app) as c:
+        r = c.post(f"{B}/ingest", content=b'{"data":[' + b'1,' * 2000 + b'1]}', headers={"content-type": "application/json"})
+        assert r.status_code == 413
+        small = c.post(f"{B}/ingest", json={"data": []})
+        assert small.status_code == 200
+
+
+def test_admin_links_are_url_encoded(client):
+    assert "/worklist/Jackson%20D." in client.get("/admin").text

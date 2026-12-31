@@ -52,6 +52,12 @@ def create_app(db_path: str | None = None, seed_dir: str | None = None, seed_ten
     limiter = (TokenBucketLimiter(*rate_limit, **({"clock": rate_limit_clock} if rate_limit_clock else {}))
                if rate_limit and rate_limit[0] > 0 else None)
     trust_proxy = os.getenv("TRUST_PROXY", "false").lower() == "true"
+    # Number of proxies in front of us that append to X-Forwarded-For (Render: 1). We read the entry they
+    # appended, counting from the right; anything to its left was sent by the client and can be forged.
+    proxy_hops = max(1, int(os.getenv("TRUSTED_PROXY_HOPS", "1")))
+    # Writes of raw exports are privileged even when read auth is off (e.g. a public demo).
+    ingest_key = os.getenv("INGEST_API_KEY") or None
+    max_body = int(os.getenv("MAX_BODY_BYTES", str(10 * 1024 * 1024)))
     state: dict[str, Any] = {"ready": False, "started_at": n.iso_utc(datetime.now(timezone.utc)),
                              "requests": Counter(), "seed": None}
 
@@ -78,6 +84,27 @@ def create_app(db_path: str | None = None, seed_dir: str | None = None, seed_ten
     def db() -> Database:
         return state["db"]
 
+    def _client_ip(request: Request) -> str:
+        if trust_proxy:
+            hops = [h.strip() for h in (request.headers.get("x-forwarded-for") or "").split(",") if h.strip()]
+            if hops:
+                return hops[-proxy_hops] if len(hops) >= proxy_hops else hops[0]
+        return request.client.host if request.client else "unknown"
+
+    # ------------------------------------------------------------------ #
+    # Size guard: reject oversized bodies before the handler parses them.
+    @app.middleware("http")
+    async def body_limit_mw(request: Request, call_next):
+        if request.method in ("POST", "PUT", "PATCH"):
+            declared = request.headers.get("content-length")
+            if declared and declared.isdigit() and int(declared) > max_body:
+                return JSONResponse({"detail": f"request body larger than {max_body} bytes"}, status_code=413)
+            if not declared:  # chunked upload: read with a cap
+                body = await request.body()
+                if len(body) > max_body:
+                    return JSONResponse({"detail": f"request body larger than {max_body} bytes"}, status_code=413)
+        return await call_next(request)
+
     # ------------------------------------------------------------------ #
     # Registered first => runs inside request_log, so 429s are still logged and counted.
     @app.middleware("http")
@@ -91,8 +118,7 @@ def create_app(db_path: str | None = None, seed_dir: str | None = None, seed_ten
         if cred:
             client = "key:" + n.sha256_of(cred)[:16]  # never keep raw keys in memory maps / logs
         else:
-            fwd = request.headers.get("x-forwarded-for") if trust_proxy else None
-            client = "ip:" + (fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "unknown"))
+            client = "ip:" + _client_ip(request)
         d = limiter.check(f"{tenant}|{client}")
         headers = {"X-RateLimit-Limit": str(d.limit), "X-RateLimit-Remaining": str(d.remaining)}
         if not d.allowed:
@@ -186,8 +212,13 @@ def create_app(db_path: str | None = None, seed_dir: str | None = None, seed_ten
     # ------------------------------------------------------------------ #
     # Tenant API
     @app.post("/v1/tenants/{tenant}/ingest", tags=["ingest"])
-    def ingest(payload: Any = Body(...), filename: str | None = Query(None), tenant: str = Depends(tenant_auth)):
-        """Ingest one raw export (members page or claims feed). Replays are no-ops."""
+    def ingest(payload: Any = Body(...), filename: str | None = Query(None), tenant: str = Depends(tenant_auth),
+               x_ingest_key: str | None = Header(None)):
+        """Ingest one raw export (members page or claims feed). Replays are no-ops.
+
+        If INGEST_API_KEY is set, the X-Ingest-Key header must match it (even when read auth is off)."""
+        if ingest_key and x_ingest_key != ingest_key:
+            raise HTTPException(401, "ingest requires a valid X-Ingest-Key header")
         try:
             return ingest_payload(db(), tenant, payload, filename)
         except IngestError as e:

@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import date, datetime, time, timezone
+from datetime import date, datetime, timezone
 from typing import Any
 
 MBR_ID_RE = re.compile(r"^SYN-M-\d{6}$")
@@ -81,12 +81,18 @@ def parse_date(raw: Any) -> date | None:
         return None
 
 
+def local_date(raw: Any) -> date | None:
+    """Calendar date of a timestamp in its *own* offset ("2026-12-13T20:00-06:00" -> 2026-12-13)."""
+    if raw in (None, ""):
+        return None
+    try:
+        return datetime.fromisoformat(str(raw).strip()).date()
+    except ValueError:
+        return None
+
+
 def iso_utc(dt: datetime | None) -> str | None:
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if dt else None
-
-
-def end_of_day_utc(d: date) -> datetime:
-    return datetime.combine(d, time(23, 59, 59), tzinfo=timezone.utc)
 
 
 def normalize_gaps(raw: Any) -> list[str] | None:

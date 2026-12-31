@@ -106,3 +106,16 @@ def test_rejected_outcome_is_not_persisted_and_retry_is_idempotent(limited):
     clock.t += 1
     assert c.post("/v1/tenants/lcpa/outcomes", json=body, headers=h).status_code == 200
     assert c.get("/admin/status").json()["tenants"]["lcpa"]["outcomes"] == 1
+
+
+def test_spoofed_forwarded_for_cannot_bypass_limit(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRUST_PROXY", "true")
+    clock = FakeClock()
+    app = create_app(db_path=str(tmp_path / "xff.db"), seed_dir=str(DATA), seed_tenant="lcpa", api_keys="",
+                     rate_limit=(1, 2), rate_limit_clock=clock)
+    with TestClient(app) as c:
+        # The client forges the left part; the proxy appends the real IP (203.0.113.7) on the right.
+        codes = [c.get(URL, headers={"X-Forwarded-For": f"10.0.0.{i}, 203.0.113.7"}).status_code for i in range(4)]
+        assert codes == [200, 200, 429, 429]
+        # A genuinely different client (different proxy-appended IP) has its own bucket.
+        assert c.get(URL, headers={"X-Forwarded-For": "198.51.100.9"}).status_code == 200

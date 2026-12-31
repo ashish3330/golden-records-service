@@ -10,6 +10,9 @@ services:
       # Render's proxy sets X-Forwarded-For; use it so each client gets its own rate-limit bucket.
       - key: TRUST_PROXY
         value: "true"
+      # Guards POST /ingest on the public URL; Render generates a random value (see it in the dashboard).
+      - key: INGEST_API_KEY
+        generateValue: true
       # Free tier has an ephemeral filesystem: the DB is rebuilt from the bundled exports on every boot.
       # On a paid plan, add a disk (mountPath /var/data) and set DB_PATH=/var/data/golden.db.
       - key: DB_PERSISTENT

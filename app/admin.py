@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 import json
+from urllib.parse import quote
 import sqlite3
 from collections import Counter
 from datetime import datetime
@@ -193,8 +194,10 @@ storage {_e(status['storage']['engine'])} at <code>{_e(status['storage']['path']
     cm_rows = "".join(
         f"<tr><td>{_e(c['care_manager'])}</td><td class=r>{c['members']}</td><td class=r>{c['on_worklist']}</td>"
         f"<td class=r>{c['high_risk_on_worklist']}</td><td class=r>{c['open_gaps']}</td>"
-        f"<td class=r>{c['outcomes_logged']}</td><td><a href=\"/v1/tenants/{_e(selected)}/worklist/{_e(c['care_manager'])}\">"
-        f"worklist →</a></td></tr>" for c in v["care_managers"])
+        f"<td class=r>{c['outcomes_logged']}</td><td>"
+        + ("" if c["care_manager"] == "(unassigned)" else
+           f"<a href=\"/v1/tenants/{quote(selected, safe='')}/worklist/{quote(c['care_manager'], safe='')}\">worklist →</a>")
+        + "</td></tr>" for c in v["care_managers"])
     hist_rows = "".join(
         f"<tr><td>{_e(h['ingested_at'])}</td><td>{_e(h['filename'] or '(api upload)')}</td>"
         f"<td><span class=tag>{_e(h['kind'])}</span></td><td class=r>{h['records_total']}</td>"

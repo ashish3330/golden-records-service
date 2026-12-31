@@ -289,3 +289,36 @@ def test_old_database_is_migrated(tmp_path):
     db2 = Database(p)
     cols = {r[1] for r in db2.connect().execute("PRAGMA table_info(ingest_files)")}
     assert {"replays", "last_replayed_at"} <= cols
+
+
+# --------------------------------------------------------------------------- #
+# QA round 2
+# --------------------------------------------------------------------------- #
+def test_evening_contact_on_snapshot_day_in_central_time_is_kept(db):
+    ingest_payload(db, T, page("2026-12-13", member(last_contact_at="2026-12-13T20:00:00-06:00",
+                                                    last_contact_outcome="reached")))
+    g = golden(db, "SYN-M-000001")
+    assert g["last_contact_at"] == "2026-12-14T02:00:00Z"
+    assert "last_contact_after_snapshot" not in g["dq_flags"]
+
+
+def test_real_future_dated_contacts_are_still_quarantined(db):
+    for f in FILES:
+        ingest_payload(db, T, load(f), f)
+    for mid in ("SYN-M-935748", "SYN-M-889900"):
+        assert "last_contact_after_snapshot" in golden(db, mid)["dq_flags"]
+    flagged = [m for m, g in golden_snapshot(db).items() if "last_contact_after_snapshot" in g["dq_flags"]]
+    assert len(flagged) == 2
+
+
+def test_phone_opt_out_survives_a_lagging_vendor_snapshot(db):
+    from app.merge import rebuild_member
+    ingest_payload(db, T, page("2026-12-13", member(outreach_opt_out="N")))
+    with db.transaction() as c:
+        c.execute("INSERT INTO outcomes VALUES (?,?,?,?,?,?,?,?,?,?)",
+                  (T, "o1", "k1", "h", "SYN-M-000001", "opted_out", "2026-12-20T15:00:00Z", None, None, "x"))
+        rebuild_member(c, T, "SYN-M-000001", "test")
+    ingest_payload(db, T, page("2026-12-21", member(outreach_opt_out="N")))
+    g = golden(db, "SYN-M-000001")
+    assert g["consent_status"] == "opted_out" and g["contactable"] is False
+    assert g["consent_source"] == "outcome:o1"
