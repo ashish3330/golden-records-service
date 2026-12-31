@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: golden-records
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: SEED_TENANT
+        value: lcpa

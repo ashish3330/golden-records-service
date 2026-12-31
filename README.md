@@ -1,0 +1,151 @@
+# Golden-record service (Gravity · Lake Country Physician Alliance ACO)
+
+Ingests the Northstar CareOS exports (`members_page_*.json`, `recent_claims.json`) into **tenant-scoped golden
+member records** and serves them to care-manager worklists and downstream agents.
+
+- Replaying any file is a no-op. Nothing is double counted and no result changes.
+- Updates merge by **event time** (snapshot date, claim service date, contact timestamp), never by arrival order.
+- Endpoints: member lookup, search (by care manager), prioritised worklist, idempotent `POST /outcomes`,
+  health, readiness, an admin status page, metrics, a dead-letter list and a per-member merge audit trail.
+
+All data is synthetic.
+
+## Run
+
+```bash
+# local
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest -q                                   # 59 tests: merge, idempotency, event time, priority, API
+uvicorn app.main:app --reload               # http://localhost:8000/admin  · /docs
+
+# docker
+docker build -t golden-records .
+docker run -p 8000:8000 golden-records
+```
+
+On startup the service ingests every export in `SEED_DIR` (default `./data`) for tenant `SEED_TENANT` (default `lcpa`).
+Because ingest is idempotent, restarts are safe.
+
+| Env var | Default | Meaning |
+|---|---|---|
+| `DB_PATH` | `var/golden.db` | SQLite file |
+| `SEED_DIR` / `SEED_TENANT` | `data` / `lcpa` | Exports loaded at boot. Set `SEED_DIR=` (empty) to skip |
+| `API_KEYS` | *(empty = auth off)* | `key1:tenantA,key2:tenantB`. Send as `X-API-Key` or `Authorization: Bearer` |
+| `LOG_LEVEL` | `INFO` | JSON logs on stdout |
+
+## API
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/healthz` | Liveness |
+| GET | `/readyz` | 503 until the DB is open and the seed ingest has finished |
+| GET | `/admin` · `/admin/status` | HTML / JSON: counts, consent mix, open gaps, DQ flags, last ingest per tenant (no PHI) |
+| GET | `/metrics` | Prometheus text format |
+| POST | `/v1/tenants/{t}/ingest?filename=` | Body = one raw export file. Returns `ingested` or `duplicate` |
+| GET | `/v1/tenants/{t}/members/{mbr_id}` | Golden record including `gaps`, `consent_status`, `dq_flags`, sources |
+| GET | `/v1/tenants/{t}/members?care_manager=&open_gap=&contactable=&name=&limit=&offset=` | Search |
+| GET | `/v1/tenants/{t}/care-managers` | Care managers and their member counts |
+| GET | `/v1/tenants/{t}/worklist/{care_manager}?as_of=` | Prioritised worklist, each entry with its reasons and an exclusion summary |
+| POST | `/v1/tenants/{t}/outcomes` | Requires `Idempotency-Key`. Same key and body returns the original (200); same key with a different body returns 409 |
+| GET | `/v1/tenants/{t}/members/{id}/audit` | Field-level merge audit trail |
+| GET | `/v1/tenants/{t}/dead-letters` | Rejected records with their reasons |
+
+```bash
+curl -X POST localhost:8000/v1/tenants/lcpa/outcomes -H 'Idempotency-Key: 7f3c…' \
+  -H 'content-type: application/json' \
+  -d '{"mbr_id":"SYN-M-855440","outcome":"reached","contacted_at":"2026-12-30T15:00:00Z","care_manager":"Jackson D."}'
+```
+
+## How the merge works
+
+Each input is stored **once, keyed by its content**:
+
+- member records go in `member_observations`, keyed by the hash of the canonicalised record plus `snapshot_date`
+- claims are keyed by member, code, service date and note
+- outcomes are keyed by tenant and Idempotency-Key
+
+The golden record is a **pure fold** over everything stored for that member (`app/merge.py:fold`), rebuilt
+whenever a new input touches the member. Replays insert nothing, so nothing changes. The fold sorts by event time
+with a deterministic tie-break, so arrival order can't matter. Tests check this across permutations of the
+real files.
+
+Field rules:
+
+| Field | Rule |
+|---|---|
+| Demographics, care manager, risk tier | Taken from the newest snapshot (same-day conflicts are settled by content hash and flagged) |
+| Phone | Newest *valid* phone wins. A garbled phone never erases a good one |
+| Consent | Newest *known* signal wins, from snapshots and `opted_out` outcomes. A blank never clears a known opt-out |
+| Deceased | Sticky: any reported date makes the member uncontactable for good |
+| Last contact | The latest timestamp across snapshots and outcomes, compared in UTC |
+| Gaps (CBP, EED) | Each measure takes the status of its newest event: a snapshot says open or not open as of its `snapshot_date`, and a `closes_gap` claim says closed as of its `service_date`. On the same day the claim wins |
+
+Every change to a golden field writes a `merge_audit` row with its cause (the file or the outcome). Replays write none.
+
+## Assumptions (the kickoff rules as I applied them)
+
+1. **Consent:** `Y/TRUE/1/yes` means opted out and `N/FALSE/0/no` means contactable. **Blank, null or anything
+   else means unknown, and unknown is treated as not contactable.** Unknown members stay searchable but never reach
+   a worklist. 17 members are affected. This is the conservative reading of "must not be contacted"; to be confirmed
+   with Lucas Lindqvist (compliance).
+2. **Deceased:** any `deceased_date` excludes the member permanently.
+3. **Risk tier:** 1–4, where **4 is the highest risk**. The metadata doesn't say which end is high, so this needs
+   confirming with Aisha.
+4. **Priority:** `risk_tier×100 + open_gaps×40 + min(days since contact, 60)`. Never contacted counts as 60.
+   Risk dominates; closing two measures in one call beats one; staleness breaks ties. Members contacted in the last
+   2 days are held back. Members with no valid phone stay on the list but sort last, with a reason. Remaining ties
+   go by `mbr_id`.
+5. **Gaps:** a snapshot that doesn't list a measure means "not open" as of that date. If a measure that was open
+   stops being listed, it counts as closed. Only `note == "closes_gap"` claims close gaps; `informational` claims
+   (FLU, AWV) are stored but don't change gaps.
+6. **Snapshot timing:** a snapshot represents the end of its `snapshot_date` (UTC).
+7. Tenant = path segment. The bundled exports belong to tenant `lcpa`.
+8. Outcome values: `reached, voicemail, no_answer, wrong_number, declined, scheduled, opted_out`. An outcome may not
+   be more than 5 minutes in the future and must reference a known member.
+
+## Data issues found and how they were handled
+
+| # | Issue | Handling |
+|---|---|---|
+| 1 | `outreach_opt_out` comes in 7 spellings (`N, 0, no, "", TRUE, 1, Y`); 17 are blank | Normalised to opted_out, contactable or unknown. Unknown is treated as not contactable and flagged `unknown_opt_out_value` |
+| 2 | 5 bad phones: `(585) 555-01`, `000-000-0000`, `""`, `5550100`, `N/A` | Stored as null and flagged `invalid_phone_in_latest_snapshot` / `no_valid_phone`. The member is kept, and the raw value is kept |
+| 3 | Mixed time zones in `last_contact_at` (`Z`, `-05:00`, `-06:00`) | Everything is converted to UTC before comparing |
+| 4 | 2 contacts dated **after** the snapshot (`SYN-M-935748` on 12-15, `SYN-M-889900` on 12-20, both at exactly 06:00Z) | Quarantined: not used as last contact, kept as `last_contact_rejected`, flagged `last_contact_after_snapshot`. These members rank as if not recently contacted |
+| 5 | The same gaps listed in different orders (`["EED","CBP"]` vs `["CBP","EED"]`) | Sorted before hashing, so a replay or re-pull counts as identical |
+| 6 | 4 claims dated 12-14 to 12-16 close gaps that the 12-13 snapshot shows open | Applied by event time. They close CBP for 355615 and 041721, and EED for 230312 and 799295, whatever order the files arrive in |
+| 7 | 4 informational claims (FLU, AWV) | Stored. They don't affect gaps |
+| 8 | 14 members whose last outcome was `wrong_number` but whose phone is unchanged | Flagged `last_outcome_wrong_number` for the care manager. Not excluded |
+| 9 | Phones shared by up to 6 members | Phone is never used as a match key. Matching uses `mbr_id` only |
+| 10 | No duplicate `mbr_id`s and no deceased members in this export | The duplicate risk comes from replays, which are covered. Deceased exclusion has a test |
+| 11 | Cosmetic: 585 area code for a Texas ACO, name and sex mismatches, about 50 members under 65 | Synthetic data, or valid (disability entitlement). Left as is |
+
+Records that fail validation go to `dead_letters` with a reason: a missing or malformed `mbr_id`, `open_gaps` that
+isn't a list, or a claim without a code or valid date. Dead-lettering is idempotent. Claims for members not seen yet
+are **kept** and applied once the member arrives (out-of-order arrival). The admin view counts them as unmatched.
+
+## Choices
+
+- **Framework:** FastAPI on uvicorn.
+- **Persistence:** SQLite in WAL mode, written through a single serialised transaction. Zero-ops for a one-box
+  deploy, and the schema is portable to Postgres. See [ARCHITECTURE.md](ARCHITECTURE.md) for what this gives up.
+- **Auth:** optional static API keys mapped to tenants (`API_KEYS`). A key for one tenant gets 403 on another.
+  Ops endpoints are open and expose no PHI.
+- **Logs:** one JSON line per request (`request_id`, route template, status, duration) plus ingest and outcome events.
+
+## Cut list
+
+- Pulling straight from the vendor API (pagination, 429 / Retry-After handling). The service ingests the files
+  instead, through the seed or `POST /ingest`.
+- A queue or async ingest worker. Ingest is synchronous per file. See the architecture note.
+- Probabilistic or fuzzy identity matching. Not needed here because `mbr_id` is unique and stable.
+- Rotating real auth (OIDC/JWT), per-user care-manager scoping, rate limiting.
+- Replaying dead letters after a fix; retention and PHI-redaction policy for logs and the audit trail.
+- Worklist pagination with stable cursors, and an "attempts this week" cap.
+- Migrations tooling (the schema is `CREATE IF NOT EXISTS`).
+
+## Deploy
+
+Any Docker host works. `render.yaml` is included for Render (Docker runtime, health check `/healthz`).
+SQLite lives on the container disk; on a free tier with no persistent volume, outcomes are lost on redeploy
+(the seed data reloads automatically). Attach a disk at `/app/var` to keep them.
