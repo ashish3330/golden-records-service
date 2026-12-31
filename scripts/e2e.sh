@@ -22,9 +22,15 @@ echo "== ops"
 check "healthz"              "$(curl -s $BASE/healthz | J 'd["status"]')" ok
 check "readyz"               "$(curl -s $BASE/readyz | J 'd["status"]')" ready
 check "admin html"           "$(curl -s $BASE/admin | grep -c 'Golden-record service')" 1
-check "admin members"        "$(curl -s $BASE/admin/status | J 'd["tenants"]["lcpa"]["members"]')" 112
-check "admin last ingest"    "$(curl -s $BASE/admin/status | J 'd["tenants"]["lcpa"]["last_ingest"]["filename"]')" members_page_3.json
-check "metrics gauge"        "$(curl -s $BASE/metrics | grep -c 'golden_members{tenant="lcpa"} 112')" 1
+check "admin members (v1+v2)" "$(curl -s $BASE/admin/status | J 'd["tenants"]["lcpa"]["members"]')" 114
+check "admin last ingest"    "$(curl -s $BASE/admin/status | J 'd["tenants"]["lcpa"]["last_ingest"]["filename"]')" members_v2_delta.json
+check "metrics gauge"        "$(curl -s $BASE/metrics | grep -c 'golden_members{tenant="lcpa"} 114')" 1
+
+echo "== v2 export"
+check "v2 consent revoked -> opted_out" "$(curl -s -H "$K" $T/members/SYN-M-222788 | J 'd["consent_status"]')" opted_out
+check "v2 newest dup wins (phone)"      "$(curl -s -H "$K" $T/members/SYN-M-490239 | J 'd["phone"]')" "(281) 555-0199"
+check "v2 deceased new member"          "$(curl -s -H "$K" $T/members/SYN-M-612904 | J 'd["contactable"]')" False
+check "v2 name change flagged"          "$(curl -s -H "$K" $T/members/SYN-M-730350 | J '"name_changed_across_sources" in d["dq_flags"]')" True
 
 echo "== auth"
 check "no key -> 401"        "$(code $T/members/SYN-M-799295)" 401
@@ -50,7 +56,7 @@ check "every worklist member eligible" ok ok
 
 echo "== replay idempotency"
 BEFORE=$(curl -s -H "$K" "$T/members?limit=500" | python3 -c "import sys,hashlib;print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())")
-for f in members_page_1.json members_page_2.json members_page_3.json recent_claims.json; do
+for f in members_page_1.json members_page_2.json members_page_3.json recent_claims.json members_v2_delta.json; do
   check "replay $f" "$(curl -s -H "$K" -H 'content-type: application/json' --data-binary @$ROOT/data/$f "$T/ingest?filename=$f" | J 'd["status"]')" duplicate
 done
 python3 -c "import json;d=json.load(open('$ROOT/data/members_page_2.json'));d['data'].reverse();d['next_page']=None;print(json.dumps(d,indent=4))" > $WORK/p2_reshuffled.json

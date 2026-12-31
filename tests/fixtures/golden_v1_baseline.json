@@ -1,0 +1,4498 @@
+{
+ "SYN-M-013145": {
+  "birth_year": 1963,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Katherine",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-21T23:24:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Whitcomb",
+  "mbr_id": "SYN-M-013145",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0102",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-017182": {
+  "birth_year": 1955,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "opted_out",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number"
+  ],
+  "first_name": "Lucia",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-27T15:12:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Kimura",
+  "mbr_id": "SYN-M-017182",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "TRUE",
+  "phone": "(585) 555-0106",
+  "preferred_language": "es",
+  "risk_tier": 4,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-022994": {
+  "birth_year": 1975,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number"
+  ],
+  "first_name": "Thanh",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-29T16:49:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Abernathy",
+  "mbr_id": "SYN-M-022994",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0174",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-028634": {
+  "birth_year": 1980,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "invalid_phone_in_latest_snapshot",
+   "no_valid_phone"
+  ],
+  "first_name": "Darnell",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Dunmore",
+  "mbr_id": "SYN-M-028634",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": null,
+  "phone_raw_latest": "(585) 555-01",
+  "preferred_language": "es",
+  "risk_tier": 4,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-041721": {
+  "birth_year": 1979,
+  "care_manager": "Dube N.",
+  "closed_gaps": [
+   "CBP"
+  ],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Hiroshi",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-16",
+    "source": "claim:CBP:2026-12-16",
+    "status": "closed"
+   }
+  },
+  "last_contact_at": "2026-12-01T15:51:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Brightman",
+  "mbr_id": "SYN-M-041721",
+  "open_gaps": [],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0190",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 1,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-051860": {
+  "birth_year": 1974,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number"
+  ],
+  "first_name": "Desmond",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-28T21:56:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Mayfield",
+  "mbr_id": "SYN-M-051860",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0115",
+  "preferred_language": "en",
+  "risk_tier": 4,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-062107": {
+  "birth_year": 1948,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Hiroshi",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-18T19:21:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Ortega",
+  "mbr_id": "SYN-M-062107",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0160",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-067914": {
+  "birth_year": 1978,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Gloria",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-19T20:41:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Ibarra",
+  "mbr_id": "SYN-M-067914",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0177",
+  "preferred_language": "es",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-069444": {
+  "birth_year": 1960,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Imani",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-23T17:52:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Montalvo",
+  "mbr_id": "SYN-M-069444",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0140",
+  "preferred_language": "es",
+  "risk_tier": 1,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-081983": {
+  "birth_year": 1943,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Marisol",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Ibarra",
+  "mbr_id": "SYN-M-081983",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0111",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-082203": {
+  "birth_year": 1946,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Yolanda",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-12-04T16:28:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Prewitt",
+  "mbr_id": "SYN-M-082203",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0162",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-133314": {
+  "birth_year": 1946,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Darnell",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-30T19:09:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Delacroix",
+  "mbr_id": "SYN-M-133314",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0187",
+  "preferred_language": "es",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-135795": {
+  "birth_year": 1959,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Stanley",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-17T22:26:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Zamora",
+  "mbr_id": "SYN-M-135795",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0188",
+  "preferred_language": "es",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-155933": {
+  "birth_year": 1953,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Curtis",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-29T22:32:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Castellano",
+  "mbr_id": "SYN-M-155933",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0141",
+  "preferred_language": "en",
+  "risk_tier": 4,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-158566": {
+  "birth_year": 1947,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Katherine",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-13T15:53:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Whitcomb",
+  "mbr_id": "SYN-M-158566",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0142",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-179079": {
+  "birth_year": 1944,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number",
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Esperanza",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-09-06T15:27:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Lomeli",
+  "mbr_id": "SYN-M-179079",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0132",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-189113": {
+  "birth_year": 1961,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Desmond",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-06T15:21:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Iverson",
+  "mbr_id": "SYN-M-189113",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0121",
+  "preferred_language": "en",
+  "risk_tier": 4,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-219495": {
+  "birth_year": 1975,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Darnell",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-01T20:33:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Villarreal",
+  "mbr_id": "SYN-M-219495",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0141",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-219662": {
+  "birth_year": 1979,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Michael",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-26T23:55:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Kimura",
+  "mbr_id": "SYN-M-219662",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0118",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-222788": {
+  "birth_year": 1968,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Elizabeth",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-27T21:59:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Figueroa",
+  "mbr_id": "SYN-M-222788",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0158",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-230312": {
+  "birth_year": 1961,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [
+   "EED"
+  ],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Walter",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-14",
+    "source": "claim:EED:2026-12-14",
+    "status": "closed"
+   }
+  },
+  "last_contact_at": "2026-08-18T21:29:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Escobedo",
+  "mbr_id": "SYN-M-230312",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0115",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 1,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-232834": {
+  "birth_year": 1946,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number"
+  ],
+  "first_name": "Patricia",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-18T15:15:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Underhill",
+  "mbr_id": "SYN-M-232834",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0138",
+  "preferred_language": "en",
+  "risk_tier": 4,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-240010": {
+  "birth_year": 1945,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "William",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-10T23:21:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Ellsworth",
+  "mbr_id": "SYN-M-240010",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0170",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-250502": {
+  "birth_year": 1971,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Imani",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-09-30T18:20:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Lindgren",
+  "mbr_id": "SYN-M-250502",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0163",
+  "preferred_language": "es",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-251545": {
+  "birth_year": 1950,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Alejandro",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-15T23:58:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Brightman",
+  "mbr_id": "SYN-M-251545",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0192",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-281791": {
+  "birth_year": 1946,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Lucia",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-22T16:39:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Hollingsworth",
+  "mbr_id": "SYN-M-281791",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0191",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-293377": {
+  "birth_year": 1978,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Francisco",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Iverson",
+  "mbr_id": "SYN-M-293377",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0140",
+  "preferred_language": "en",
+  "risk_tier": 4,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-304006": {
+  "birth_year": 1965,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "invalid_phone_in_latest_snapshot",
+   "no_valid_phone"
+  ],
+  "first_name": "Francisco",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Cordova",
+  "mbr_id": "SYN-M-304006",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": null,
+  "phone_raw_latest": "000-000-0000",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-306408": {
+  "birth_year": 1954,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Rosa",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Rasmussen",
+  "mbr_id": "SYN-M-306408",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0124",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-317122": {
+  "birth_year": 1978,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Francisco",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-27T15:35:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Brightman",
+  "mbr_id": "SYN-M-317122",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0187",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-323585": {
+  "birth_year": 1954,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number"
+  ],
+  "first_name": "Celeste",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-27T18:18:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Ashby",
+  "mbr_id": "SYN-M-323585",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0170",
+  "preferred_language": "en",
+  "risk_tier": 4,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-328415": {
+  "birth_year": 1945,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Clifford",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-27T22:12:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Delacroix",
+  "mbr_id": "SYN-M-328415",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0117",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-336432": {
+  "birth_year": 1954,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Curtis",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-09-28T22:45:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Gutierrez",
+  "mbr_id": "SYN-M-336432",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0174",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-349990": {
+  "birth_year": 1960,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Ana",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-20T15:55:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Jefferies",
+  "mbr_id": "SYN-M-349990",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0165",
+  "preferred_language": "es",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-351491": {
+  "birth_year": 1944,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "opted_out",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "William",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Iverson",
+  "mbr_id": "SYN-M-351491",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "TRUE",
+  "phone": "(585) 555-0156",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-355615": {
+  "birth_year": 1979,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [
+   "CBP"
+  ],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number"
+  ],
+  "first_name": "Ana",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-14",
+    "source": "claim:CBP:2026-12-14",
+    "status": "closed"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-09-30T21:15:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Oyelaran",
+  "mbr_id": "SYN-M-355615",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0117",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 1,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-359555": {
+  "birth_year": 1975,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "opted_out",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Esperanza",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-26T23:32:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Prewitt",
+  "mbr_id": "SYN-M-359555",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "1",
+  "phone": "(585) 555-0169",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-374814": {
+  "birth_year": 1952,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Kenji",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Thibodeaux",
+  "mbr_id": "SYN-M-374814",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0187",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-381308": {
+  "birth_year": 1977,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Rosa",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-15T23:23:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Bautista",
+  "mbr_id": "SYN-M-381308",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0178",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-383894": {
+  "birth_year": 1952,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Beatriz",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Cordova",
+  "mbr_id": "SYN-M-383894",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0108",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-390405": {
+  "birth_year": 1963,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Alejandro",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Iverson",
+  "mbr_id": "SYN-M-390405",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0108",
+  "preferred_language": "es",
+  "risk_tier": 3,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-393788": {
+  "birth_year": 1960,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Hiroshi",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-11T23:33:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Hollingsworth",
+  "mbr_id": "SYN-M-393788",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0197",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-395705": {
+  "birth_year": 1966,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number"
+  ],
+  "first_name": "Malik",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-29T15:47:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Galvan",
+  "mbr_id": "SYN-M-395705",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0157",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-396563": {
+  "birth_year": 1944,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Leon",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-16T18:20:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Abernathy",
+  "mbr_id": "SYN-M-396563",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0116",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-396601": {
+  "birth_year": 1949,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Imani",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-28T18:57:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Underhill",
+  "mbr_id": "SYN-M-396601",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0187",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-398625": {
+  "birth_year": 1956,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Rosa",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-20T18:05:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Bautista",
+  "mbr_id": "SYN-M-398625",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0173",
+  "preferred_language": "es",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-400734": {
+  "birth_year": 1973,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "opted_out",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Michael",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-09-13T15:06:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Ashby",
+  "mbr_id": "SYN-M-400734",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "TRUE",
+  "phone": "(585) 555-0166",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-417876": {
+  "birth_year": 1965,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Ana",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-28T19:32:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Castellano",
+  "mbr_id": "SYN-M-417876",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0152",
+  "preferred_language": "en",
+  "risk_tier": 4,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-428488": {
+  "birth_year": 1959,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Dolores",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Figueroa",
+  "mbr_id": "SYN-M-428488",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0175",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-434610": {
+  "birth_year": 1967,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Celeste",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-13T20:36:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Quinones",
+  "mbr_id": "SYN-M-434610",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0196",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-434671": {
+  "birth_year": 1952,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "opted_out",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Dolores",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-27T18:55:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Yarbrough",
+  "mbr_id": "SYN-M-434671",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "1",
+  "phone": "(585) 555-0128",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-437916": {
+  "birth_year": 1948,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Curtis",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-18T16:16:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Gutierrez",
+  "mbr_id": "SYN-M-437916",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0108",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-444431": {
+  "birth_year": 1965,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Esperanza",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-23T15:24:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Villarreal",
+  "mbr_id": "SYN-M-444431",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0125",
+  "preferred_language": "es",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-449500": {
+  "birth_year": 1976,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "opted_out",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Imani",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-24T16:35:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Delacroix",
+  "mbr_id": "SYN-M-449500",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "Y",
+  "phone": "(585) 555-0121",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-478844": {
+  "birth_year": 1958,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Vernon",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-12-05T20:28:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Escobedo",
+  "mbr_id": "SYN-M-478844",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0135",
+  "preferred_language": "es",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-490239": {
+  "birth_year": 1975,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Imani",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-23T18:51:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Ortega",
+  "mbr_id": "SYN-M-490239",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0178",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-491846": {
+  "birth_year": 1953,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "opted_out",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Thanh",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Thibodeaux",
+  "mbr_id": "SYN-M-491846",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "TRUE",
+  "phone": "(585) 555-0187",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-492259": {
+  "birth_year": 1975,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Dolores",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-12-03T23:08:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Castellano",
+  "mbr_id": "SYN-M-492259",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0173",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-494741": {
+  "birth_year": 1962,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Yolanda",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-09-06T17:00:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Ortega",
+  "mbr_id": "SYN-M-494741",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0158",
+  "preferred_language": "es",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-502852": {
+  "birth_year": 1958,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Yolanda",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-23T16:32:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Abernathy",
+  "mbr_id": "SYN-M-502852",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0109",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-519214": {
+  "birth_year": 1962,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "opted_out",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "William",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-31T19:54:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Ellsworth",
+  "mbr_id": "SYN-M-519214",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "TRUE",
+  "phone": "(585) 555-0187",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-556569": {
+  "birth_year": 1952,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Jonathan",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-12-11T22:34:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Figueroa",
+  "mbr_id": "SYN-M-556569",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0198",
+  "preferred_language": "es",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-559756": {
+  "birth_year": 1943,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "invalid_phone_in_latest_snapshot",
+   "no_valid_phone",
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Gloria",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-29T22:29:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Juarez",
+  "mbr_id": "SYN-M-559756",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": null,
+  "phone_raw_latest": "5550100",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-570219": {
+  "birth_year": 1957,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Raymond",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-08T18:18:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Saldana",
+  "mbr_id": "SYN-M-570219",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0102",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-571348": {
+  "birth_year": 1955,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Ana",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-15T18:27:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Castellano",
+  "mbr_id": "SYN-M-571348",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0112",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-580075": {
+  "birth_year": 1962,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Hiroshi",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Nwosu",
+  "mbr_id": "SYN-M-580075",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0171",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 1,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-606306": {
+  "birth_year": 1979,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number"
+  ],
+  "first_name": "Margaret",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-26T23:58:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Ibarra",
+  "mbr_id": "SYN-M-606306",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0157",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-608348": {
+  "birth_year": 1947,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "opted_out",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Elizabeth",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Cordova",
+  "mbr_id": "SYN-M-608348",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "Y",
+  "phone": "(585) 555-0164",
+  "preferred_language": "es",
+  "risk_tier": 1,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-631668": {
+  "birth_year": 1957,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Rosa",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-04T20:07:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Rasmussen",
+  "mbr_id": "SYN-M-631668",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0161",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-638599": {
+  "birth_year": 1959,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "opted_out",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Patricia",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-21T16:12:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Mayfield",
+  "mbr_id": "SYN-M-638599",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "1",
+  "phone": "(585) 555-0120",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-638710": {
+  "birth_year": 1949,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Ophelia",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-06T22:26:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Montalvo",
+  "mbr_id": "SYN-M-638710",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0135",
+  "preferred_language": "en",
+  "risk_tier": 4,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-644562": {
+  "birth_year": 1950,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Darnell",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-01T16:19:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Saldana",
+  "mbr_id": "SYN-M-644562",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0102",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 1,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-653816": {
+  "birth_year": 1971,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Ana",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Prewitt",
+  "mbr_id": "SYN-M-653816",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0196",
+  "preferred_language": "en",
+  "risk_tier": 4,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-654720": {
+  "birth_year": 1942,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number"
+  ],
+  "first_name": "William",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-05T20:44:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Nwosu",
+  "mbr_id": "SYN-M-654720",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0193",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-662682": {
+  "birth_year": 1951,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Beatriz",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-09-22T19:57:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Escobedo",
+  "mbr_id": "SYN-M-662682",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0186",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-668828": {
+  "birth_year": 1966,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Yolanda",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-10T20:46:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Bautista",
+  "mbr_id": "SYN-M-668828",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0112",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-679220": {
+  "birth_year": 1959,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Imani",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Nakashima",
+  "mbr_id": "SYN-M-679220",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0138",
+  "preferred_language": "es",
+  "risk_tier": 3,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-684094": {
+  "birth_year": 1951,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Mei-Ling",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-02T16:39:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Ibarra",
+  "mbr_id": "SYN-M-684094",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0112",
+  "preferred_language": "es",
+  "risk_tier": 1,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-707040": {
+  "birth_year": 1953,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Hiroshi",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-21T15:53:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Ibarra",
+  "mbr_id": "SYN-M-707040",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0103",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 1,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-712532": {
+  "birth_year": 1979,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Thanh",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-25T16:26:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Hollingsworth",
+  "mbr_id": "SYN-M-712532",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0134",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-721616": {
+  "birth_year": 1959,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "invalid_phone_in_latest_snapshot",
+   "no_valid_phone"
+  ],
+  "first_name": "Alejandro",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-21T16:13:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Gutierrez",
+  "mbr_id": "SYN-M-721616",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": null,
+  "phone_raw_latest": "",
+  "preferred_language": "es",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-725490": {
+  "birth_year": 1948,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Rosa",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-27T16:27:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Huang",
+  "mbr_id": "SYN-M-725490",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0120",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-730350": {
+  "birth_year": 1958,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Mei-Ling",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-19T19:22:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Prewitt",
+  "mbr_id": "SYN-M-730350",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0126",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-744514": {
+  "birth_year": 1976,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Alejandro",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Huang",
+  "mbr_id": "SYN-M-744514",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0176",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-753602": {
+  "birth_year": 1944,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Celeste",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-28T23:34:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Cordova",
+  "mbr_id": "SYN-M-753602",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0174",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 1,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-755853": {
+  "birth_year": 1967,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Robert",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-02T18:09:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Lomeli",
+  "mbr_id": "SYN-M-755853",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0188",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-760434": {
+  "birth_year": 1951,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number"
+  ],
+  "first_name": "Raymond",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-04T22:51:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Prewitt",
+  "mbr_id": "SYN-M-760434",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0130",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-762933": {
+  "birth_year": 1967,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Imani",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-31T16:30:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Kowalczyk",
+  "mbr_id": "SYN-M-762933",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0101",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-772962": {
+  "birth_year": 1954,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Dolores",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-26T23:30:00Z",
+  "last_contact_outcome": "reached",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Kowalczyk",
+  "mbr_id": "SYN-M-772962",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0144",
+  "preferred_language": "es",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-778177": {
+  "birth_year": 1965,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "opted_out",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Rosa",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Figueroa",
+  "mbr_id": "SYN-M-778177",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "Y",
+  "phone": "(585) 555-0184",
+  "preferred_language": "es",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-785246": {
+  "birth_year": 1957,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Guadalupe",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-25T19:13:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Zamora",
+  "mbr_id": "SYN-M-785246",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0152",
+  "preferred_language": "es",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-799295": {
+  "birth_year": 1974,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [
+   "EED"
+  ],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Clifford",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-15",
+    "source": "claim:EED:2026-12-15",
+    "status": "closed"
+   }
+  },
+  "last_contact_at": "2026-08-19T21:24:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Abernathy",
+  "mbr_id": "SYN-M-799295",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0166",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 1,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-799561": {
+  "birth_year": 1980,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Celeste",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-09T21:56:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Cordova",
+  "mbr_id": "SYN-M-799561",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0178",
+  "preferred_language": "es",
+  "risk_tier": 3,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-820735": {
+  "birth_year": 1974,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Michael",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-27T16:14:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Yarbrough",
+  "mbr_id": "SYN-M-820735",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0178",
+  "preferred_language": "es",
+  "risk_tier": 3,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-852843": {
+  "birth_year": 1942,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Elizabeth",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-20T18:53:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Castellano",
+  "mbr_id": "SYN-M-852843",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0100",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-855440": {
+  "birth_year": 1978,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Beatriz",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Bautista",
+  "mbr_id": "SYN-M-855440",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0136",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-864647": {
+  "birth_year": 1957,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Gloria",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-09-09T19:42:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Nakashima",
+  "mbr_id": "SYN-M-864647",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0115",
+  "preferred_language": "en",
+  "risk_tier": 4,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-880690": {
+  "birth_year": 1954,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Kenji",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-24T23:05:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Nwosu",
+  "mbr_id": "SYN-M-880690",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0101",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-888572": {
+  "birth_year": 1953,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Ophelia",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-13T22:54:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Hollingsworth",
+  "mbr_id": "SYN-M-888572",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0147",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-889393": {
+  "birth_year": 1974,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Walter",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Huang",
+  "mbr_id": "SYN-M-889393",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0152",
+  "preferred_language": "en",
+  "risk_tier": 4,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-889900": {
+  "birth_year": 1972,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "invalid_phone_in_latest_snapshot",
+   "last_contact_after_snapshot",
+   "no_valid_phone"
+  ],
+  "first_name": "Curtis",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_rejected": "2026-12-20T06:00:00Z",
+  "last_contact_source": null,
+  "last_name": "Lindgren",
+  "mbr_id": "SYN-M-889900",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": null,
+  "phone_raw_latest": "N/A",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-935748": {
+  "birth_year": 1968,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_contact_after_snapshot"
+  ],
+  "first_name": "Alejandro",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_rejected": "2026-12-15T06:00:00Z",
+  "last_contact_source": null,
+  "last_name": "Nwosu",
+  "mbr_id": "SYN-M-935748",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0160",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-940061": {
+  "birth_year": 1971,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number"
+  ],
+  "first_name": "Imani",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-09-29T15:11:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Iverson",
+  "mbr_id": "SYN-M-940061",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0150",
+  "preferred_language": "en",
+  "risk_tier": 3,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-941155": {
+  "birth_year": 1965,
+  "care_manager": "Dube N.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number"
+  ],
+  "first_name": "Leon",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-09-15T18:32:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Rasmussen",
+  "mbr_id": "SYN-M-941155",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0194",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-946683": {
+  "birth_year": 1962,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Dolores",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-11-30T22:07:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Cordova",
+  "mbr_id": "SYN-M-946683",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0157",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-953278": {
+  "birth_year": 1968,
+  "care_manager": "Chandra P.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Jonathan",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-12T17:45:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Fairweather",
+  "mbr_id": "SYN-M-953278",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0136",
+  "preferred_language": "es",
+  "risk_tier": 4,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-961253": {
+  "birth_year": 1942,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": null,
+  "consent_status": "unknown",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [
+   "unknown_opt_out_value"
+  ],
+  "first_name": "Alejandro",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": null,
+  "last_contact_outcome": null,
+  "last_contact_source": null,
+  "last_name": "Cordova",
+  "mbr_id": "SYN-M-961253",
+  "open_gaps": [
+   "CBP"
+  ],
+  "opt_out_raw_latest": "",
+  "phone": "(585) 555-0113",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-965061": {
+  "birth_year": 1953,
+  "care_manager": "Farouk S.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [
+   "last_outcome_wrong_number"
+  ],
+  "first_name": "Irene",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-26T15:10:00Z",
+  "last_contact_outcome": "wrong_number",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Gutierrez",
+  "mbr_id": "SYN-M-965061",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "no",
+  "phone": "(585) 555-0199",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-970434": {
+  "birth_year": 1976,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Guadalupe",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-09-09T21:27:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Figueroa",
+  "mbr_id": "SYN-M-970434",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "0",
+  "phone": "(585) 555-0171",
+  "preferred_language": "es",
+  "risk_tier": 4,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-981001": {
+  "birth_year": 1962,
+  "care_manager": "Alvarez R.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Clifford",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-08-28T23:48:00Z",
+  "last_contact_outcome": "no_answer",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Prewitt",
+  "mbr_id": "SYN-M-981001",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0133",
+  "preferred_language": "en",
+  "risk_tier": 2,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-993499": {
+  "birth_year": 1957,
+  "care_manager": "Huang J.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "opted_out",
+  "contactable": false,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "Marisol",
+  "gaps": {
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-10-07T20:54:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Figueroa",
+  "mbr_id": "SYN-M-993499",
+  "open_gaps": [
+   "EED"
+  ],
+  "opt_out_raw_latest": "1",
+  "phone": "(585) 555-0140",
+  "preferred_language": "en",
+  "risk_tier": 1,
+  "sex": "F",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ },
+ "SYN-M-996801": {
+  "birth_year": 1963,
+  "care_manager": "Jackson D.",
+  "closed_gaps": [],
+  "consent_source": "snapshot:2026-12-13",
+  "consent_status": "contactable",
+  "contactable": true,
+  "deceased_date": null,
+  "dq_flags": [],
+  "first_name": "William",
+  "gaps": {
+   "CBP": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   },
+   "EED": {
+    "as_of": "2026-12-13",
+    "source": "snapshot:2026-12-13",
+    "status": "open"
+   }
+  },
+  "last_contact_at": "2026-09-17T23:46:00Z",
+  "last_contact_outcome": "voicemail",
+  "last_contact_source": "snapshot:2026-12-13",
+  "last_name": "Gutierrez",
+  "mbr_id": "SYN-M-996801",
+  "open_gaps": [
+   "CBP",
+   "EED"
+  ],
+  "opt_out_raw_latest": "N",
+  "phone": "(585) 555-0181",
+  "preferred_language": "en",
+  "risk_tier": 4,
+  "sex": "M",
+  "snapshot_as_of": "2026-12-13",
+  "source_counts": {
+   "claims": 0,
+   "outcomes": 0,
+   "snapshots": 1
+  }
+ }
+}

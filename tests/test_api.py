@@ -18,10 +18,11 @@ def test_health_ready_admin_metrics(client):
     assert client.get("/healthz").json() == {"status": "ok"}
     assert client.get("/readyz").json() == {"status": "ready"}
     s = client.get("/admin/status").json()["tenants"]["lcpa"]
-    assert s["members"] == 112 and s["claims"] == 8 and s["last_ingest"]
-    assert s["consent"] == {"contactable": 83, "unknown": 17, "opted_out": 12}
+    # seed = v1 pages (112 members) + v2 delta (2 new members; 730350 unknown->granted, 222788 N->revoked)
+    assert s["members"] == 114 and s["claims"] == 8 and s["last_ingest"]
+    assert s["consent"] == {"contactable": 85, "unknown": 16, "opted_out": 13}
     assert "Golden-record service" in client.get("/admin").text
-    assert 'golden_members{tenant="lcpa"} 112' in client.get("/metrics").text
+    assert 'golden_members{tenant="lcpa"} 114' in client.get("/metrics").text
 
 
 def test_member_lookup_and_404(client):
@@ -145,8 +146,8 @@ def test_admin_page_shows_breakdowns_without_member_data(client):
         assert text in page
     assert "SYN-M-" not in page and "(585)" not in page          # aggregates only, no PHI
     s = client.get("/admin/status").json()["tenants"]["lcpa"]
-    assert s["replays_ignored"] == 0 and len(s["ingest_history"]) == 4
-    assert sum(c["members"] for c in s["care_managers"]) == 112
+    assert s["replays_ignored"] == 0 and len(s["ingest_history"]) == 5
+    assert sum(c["members"] for c in s["care_managers"]) == 114
 
 
 def test_ingest_key_protects_writes_even_with_read_auth_off(tmp_path, monkeypatch):
