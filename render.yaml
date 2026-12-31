@@ -7,3 +7,7 @@ services:
     envVars:
       - key: SEED_TENANT
         value: lcpa
+      # Free tier has an ephemeral filesystem: the DB is rebuilt from the bundled exports on every boot.
+      # On a paid plan, add a disk (mountPath /var/data) and set DB_PATH=/var/data/golden.db.
+      - key: DB_PERSISTENT
+        value: "no (free tier: ephemeral, re-seeded on boot)"

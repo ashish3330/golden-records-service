@@ -160,8 +160,22 @@ are **kept** and applied once the member arrives (out-of-order arrival). The adm
 - Worklist pagination with stable cursors, and an "attempts this week" cap.
 - Migrations tooling (the schema is `CREATE IF NOT EXISTS`).
 
-## Deploy
+## Deploy (Render) and where the database lives
 
-Any Docker host works. `render.yaml` is included for Render (Docker runtime, health check `/healthz`).
-SQLite lives on the container disk; on a free tier with no persistent volume, outcomes are lost on redeploy
-(the seed data reloads automatically). Attach a disk at `/app/var` to keep them.
+The service uses **SQLite**: a single file at `DB_PATH` (default `var/golden.db`, inside the app folder). Render
+runs it like any other process; nothing extra needs provisioning. The admin page shows the database path, its
+size and the `DB_PERSISTENT` label.
+
+| Setup | What happens to the DB | Cost |
+|---|---|---|
+| **Free web service** (current) | The filesystem is ephemeral: the file is wiped on every redeploy and restart, and when a free service spins down after 15 min idle. On the next boot the service **re-ingests the four exports automatically**. Because ingest is idempotent and order-independent, the golden records come back **identical** every time. **Logged outcomes, the audit trail and dead letters are lost.** The first request after spin-down takes about 1 minute. | $0 |
+| **Paid instance + persistent disk** | Attach a disk (e.g. mount path `/var/data`) and set `DB_PATH=/var/data/golden.db`. Everything survives deploys and restarts; Render snapshots the disk every 24 h. A disk limits the service to one instance and turns off zero-downtime deploys. | Starter instance plus disk |
+| **Render Postgres** | Not implemented. It would need a Postgres adapter for `db.py`. The free Postgres tier expires after 30 days (1 GB, no backups), so it's only a step up on a paid plan. See ARCHITECTURE.md. | Paid plan |
+
+For this submission the free tier is enough: health, readiness, admin, lookup, search, worklist and
+`POST /outcomes` all work, and idempotency holds within an instance's lifetime. Reviewers should know that
+outcomes reset when the instance restarts.
+
+Python runtime settings: build `pip install -r requirements.txt`, start
+`uvicorn app.main:app --host 0.0.0.0 --port $PORT`, env `PYTHON_VERSION=3.12.8`, health check `/healthz`.
+Or use the Docker runtime with the included Dockerfile and `render.yaml`.

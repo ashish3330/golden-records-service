@@ -163,7 +163,9 @@ def render(status: dict, selected: str | None) -> str:
         for t in tenants) if len(tenants) > 1 else ""
     head = f"""<header><h1>Golden-record service</h1>
 <span class="pill {'ok' if ready else 'bad'}"><span class="dot"></span>{'Ready' if ready else 'Not ready'}</span>
-<span class="meta">started {_e(status['started_at'])} · page generated {_e(status['generated_at'])}</span>
+<span class="meta">started {_e(status['started_at'])} · page generated {_e(status['generated_at'])}<br>
+storage {_e(status['storage']['engine'])} at <code>{_e(status['storage']['path'])}</code>
+({round(status['storage']['size_bytes'] / 1024)} KB, persistent disk: {_e(status['storage']['persistent'])})</span>
 <nav class="links">{tenant_links}<a href="/admin/status">JSON</a><a href="/metrics">Metrics</a>
 <a href="/docs">API docs</a><a href="/healthz">Health</a><a href="/readyz">Ready</a></nav></header>"""
 

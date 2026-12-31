@@ -148,10 +148,16 @@ def create_app(db_path: str | None = None, seed_dir: str | None = None, seed_ten
         ok = state["ready"] and "db" in state and state["db"].ping()
         return JSONResponse({"status": "ready" if ok else "not_ready"}, status_code=200 if ok else 503)
 
+    def _storage() -> dict:
+        p = Path(db_path)
+        size = sum(f.stat().st_size for f in p.parent.glob(p.name + "*")) if p.parent.exists() else 0
+        return {"engine": "sqlite (WAL)", "path": str(p.resolve()), "size_bytes": size,
+                "persistent": os.getenv("DB_PERSISTENT", "unknown")}
+
     def _status() -> dict:
         now = datetime.now(timezone.utc)
         return {"service": "golden-records", "ready": state["ready"], "started_at": state["started_at"],
-                "generated_at": n.iso_utc(now), "seed": state["seed"],
+                "generated_at": n.iso_utc(now), "seed": state["seed"], "storage": _storage(),
                 "tenants": admin.collect(db().connect(), now)}
 
     @app.get("/admin/status", tags=["ops"])
