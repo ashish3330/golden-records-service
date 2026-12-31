@@ -1,4 +1,4 @@
-**Stack:** FastAPI, SQLite (WAL), Docker, tenant-scoped API keys, JSON logs. 80 unit tests plus a 40-check
+**Stack:** FastAPI, SQLite (WAL), Docker, tenant-scoped API keys, JSON logs. 87 unit tests plus a 40-check
 end-to-end script.
 
 **Merge and idempotency.** Every input (member record, claim, outcome) is stored once, keyed by its content hash.

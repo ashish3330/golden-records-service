@@ -16,7 +16,7 @@ All data is synthetic.
 # local
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-pytest -q                                   # 80 tests: merge, idempotency, event time, priority, rate limit, admin, API
+pytest -q                                   # 87 tests: merge, idempotency, event time, priority, rate limit, admin, API
 ./scripts/e2e.sh                            # 40 end-to-end checks against a real uvicorn (auth, replay, outcomes, 429, restart)
 uvicorn app.main:app --reload               # http://localhost:8000/admin  · /docs
 
@@ -34,7 +34,10 @@ Because ingest is idempotent, restarts are safe.
 | `SEED_DIR` / `SEED_TENANT` | `data` / `lcpa` | Exports loaded at boot. Set `SEED_DIR=` (empty) to skip |
 | `API_KEYS` | *(empty = auth off)* | `key1:tenantA,key2:tenantB`. Send as `X-API-Key` or `Authorization: Bearer` |
 | `RATE_LIMIT_RPS` / `RATE_LIMIT_BURST` | `10` / `20` | Token bucket per tenant + client (API key, else IP). `RATE_LIMIT_ENABLED=false` turns it off |
-| `TRUST_PROXY` | `false` | Use the first `X-Forwarded-For` hop as client IP (set behind a load balancer) |
+| `TRUST_PROXY` | `false` | Take the client IP from `X-Forwarded-For` (set behind a load balancer such as Render's) |
+| `TRUSTED_PROXY_HOPS` | `1` | How many proxies append to `X-Forwarded-For`. The IP is read that many entries from the **right**, because entries to the left are client-supplied and can be forged |
+| `INGEST_API_KEY` | *(empty = open)* | If set, `POST /ingest` requires a matching `X-Ingest-Key` header, even when read auth is off. Set it on a public demo so nobody can overwrite data |
+| `MAX_BODY_BYTES` | `10485760` (10 MB) | Larger request bodies get 413 before they are parsed |
 | `LOG_LEVEL` | `INFO` | JSON logs on stdout |
 
 ## API
@@ -63,7 +66,9 @@ curl -X POST localhost:8000/v1/tenants/lcpa/outcomes -H 'Idempotency-Key: 7f3c�
 ### Rate limiting
 
 All `/v1/tenants/...` routes go through an in-process **token bucket** (`app/ratelimit.py`). Each client gets its
-own bucket per tenant; the client is identified by its API key (hashed) or, without one, by its IP. The defaults are
+own bucket per tenant; the client is identified by its API key (hashed) or, without one, by its IP. Behind a proxy (`TRUST_PROXY=true`)
+the IP is the entry the proxy appended to `X-Forwarded-For`, read from the right, so a forged header can't
+dodge the limit. The defaults are
 10 requests/s with a burst of 20, matching the upstream Northstar contract in `metadata.json`. When the bucket is
 empty the response is **429** with `Retry-After`; every response carries `X-RateLimit-Limit` and
 `X-RateLimit-Remaining`. Ops endpoints (`/healthz`, `/readyz`, `/admin`, `/metrics`) are exempt so probes never fail
@@ -104,7 +109,8 @@ Every change to a golden field writes a `merge_audit` row with its cause (the fi
 1. **Consent:** `Y/TRUE/1/yes` means opted out and `N/FALSE/0/no` means contactable. **Blank, null or anything
    else means unknown, and unknown is treated as not contactable.** Unknown members stay searchable but never reach
    a worklist. 17 members are affected. This is the conservative reading of "must not be contacted"; to be confirmed
-   with Lucas Lindqvist (compliance).
+   with Lucas Lindqvist (compliance). **An opt-out logged through `POST /outcomes` is sticky:** a later vendor
+   snapshot that still says `N` can't re-enable contact, because the vendor lags behind our own calls.
 2. **Deceased:** any `deceased_date` excludes the member permanently.
 3. **Risk tier:** 1–4, where **4 is the highest risk**. The metadata doesn't say which end is high, so this needs
    confirming with Aisha.
@@ -127,7 +133,7 @@ Every change to a golden field writes a `merge_audit` row with its cause (the fi
 | 1 | `outreach_opt_out` comes in 7 spellings (`N, 0, no, "", TRUE, 1, Y`); 17 are blank | Normalised to opted_out, contactable or unknown. Unknown is treated as not contactable and flagged `unknown_opt_out_value` |
 | 2 | 5 bad phones: `(585) 555-01`, `000-000-0000`, `""`, `5550100`, `N/A` | Stored as null and flagged `invalid_phone_in_latest_snapshot` / `no_valid_phone`. The member is kept, and the raw value is kept |
 | 3 | Mixed time zones in `last_contact_at` (`Z`, `-05:00`, `-06:00`) | Everything is converted to UTC before comparing |
-| 4 | 2 contacts dated **after** the snapshot (`SYN-M-935748` on 12-15, `SYN-M-889900` on 12-20, both at exactly 06:00Z) | Quarantined: not used as last contact, kept as `last_contact_rejected`, flagged `last_contact_after_snapshot`. These members rank as if not recently contacted |
+| 4 | 2 contacts dated **after** the snapshot (`SYN-M-935748` on 12-15, `SYN-M-889900` on 12-20, both at exactly 06:00Z) | Quarantined: not used as last contact, kept as `last_contact_rejected`, flagged `last_contact_after_snapshot`. These members rank as if not recently contacted. The check uses the contact's **local** date, so an evening call in Central time on the snapshot day (already the next day in UTC) is kept |
 | 5 | The same gaps listed in different orders (`["EED","CBP"]` vs `["CBP","EED"]`) | Sorted before hashing, so a replay or re-pull counts as identical |
 | 6 | 4 claims dated 12-14 to 12-16 close gaps that the 12-13 snapshot shows open | Applied by event time. They close CBP for 355615 and 041721, and EED for 230312 and 799295, whatever order the files arrive in |
 | 7 | 4 informational claims (FLU, AWV) | Stored. They don't affect gaps |
@@ -139,6 +145,27 @@ Every change to a golden field writes a `merge_audit` row with its cause (the fi
 Records that fail validation go to `dead_letters` with a reason: a missing or malformed `mbr_id`, `open_gaps` that
 isn't a list, or a claim without a code or valid date. Dead-lettering is idempotent. Claims for members not seen yet
 are **kept** and applied once the member arrives (out-of-order arrival). The admin view counts them as unmatched.
+
+## QA findings (found in my QA review rounds, all fixed with regression tests)
+
+After the first build passed its unit tests, I ran QA rounds: running the service end to end, attacking every
+endpoint with malformed input, and reviewing how it behaves behind Render's proxy and on a public URL.
+
+| # | Found | Impact before the fix | Fix |
+|---|---|---|---|
+| 1 | No API rate limiting, though `metadata.json` documents a 10 req/s limit | Unbounded load from any client | Token bucket per tenant + client, 429 with `Retry-After` |
+| 2 | A non-string `care_manager` in an export crashed ingest | 500, and the whole file was lost | Free-text fields coerced; the file loads |
+| 3 | An object in `care_manager` or `notes` on `POST /outcomes` | 500 | 422 with a clear message; `notes` capped at 2,000 chars |
+| 4 | `POST /outcomes` without `mbr_id` | 404 "member '' not found" | 422 "mbr_id is required" |
+| 5 | Junk gap codes such as `[1, null]` | Stored as fake measures `"1"` and `"NONE"` | Dropped and flagged `invalid_gap_codes_dropped` |
+| 6 | Claim note spelled `" Closes_Gap "` | Gap stayed open; spelling variants made duplicate claims | Note normalised before matching and hashing |
+| 7 | Worklist `?as_of=…+00:00` | 422 (`+` arrives as a space) | Accepted |
+| 8 | Evening contact in Central time on the snapshot day | Wrongly quarantined as "after the snapshot" | Compared on the contact's local date |
+| 9 | Opt-out by phone, then a lagging vendor snapshot saying `N` | **Member became contactable again (compliance)** | Opt-outs we record are sticky |
+| 10 | Forged first `X-Forwarded-For` entry behind the proxy | Rate limit bypassed | Client IP read from the right |
+| 11 | Anonymous `POST /ingest` on a public deployment | Anyone could overwrite members | Optional `INGEST_API_KEY` guards writes |
+| 12 | Unbounded request bodies | A huge upload could exhaust the 512 MB free instance | 413 above `MAX_BODY_BYTES` |
+| 13 | Admin worklist links not URL-encoded | Links with spaces relied on browser leniency | Encoded |
 
 ## Choices
 
