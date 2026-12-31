@@ -301,7 +301,8 @@ def ingest_payload(db, tenant: str, payload: Any, filename: str | None = None) -
                     rejected += 1
                     _dead_letter(conn, tenant, kind, reason, rec, filename)
                     continue
-                rec = {**rec, "mbr_id": rec["mbr_id"].strip()}
+                # Canonicalise before hashing so ["EED","CBP"] == ["CBP","EED"] on replay.
+                rec = {**rec, "mbr_id": rec["mbr_id"].strip(), "open_gaps": n.normalize_gaps(rec.get("open_gaps"))}
                 cur = conn.execute(
                     "INSERT OR IGNORE INTO member_observations"
                     " (tenant_id, mbr_id, record_hash, as_of, record_json, source_file, first_seen_at)"
